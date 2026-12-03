@@ -37,7 +37,7 @@
 
     header {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -61,7 +61,7 @@
     }
 
     .subtitle {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -77,8 +77,8 @@
       color: var(--text);
       border: 1px solid #33456e;
       border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.78rem;
+      padding: 5px 9px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
@@ -108,8 +108,8 @@
       background: linear-gradient(135deg, #0284c7, #2563eb);
       border-color: #38bdf8;
       color: #fff;
-      font-size: 0.92rem;
-      padding: 9px 18px;
+      font-size: 0.9rem;
+      padding: 8px 18px;
     }
 
     button.primary:hover {
@@ -119,7 +119,7 @@
     .stage-wrapper {
       position: relative;
       width: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
       aspect-ratio: 1000 / 560;
       border-radius: 12px;
       overflow: hidden;
@@ -128,19 +128,18 @@
       background: #070b14;
     }
 
-    canvas {
+    canvas#gameCanvas {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    /* 試合中覚醒バナー */
     .awake-banner {
       position: absolute;
       top: 86px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      background: linear-gradient(90deg, rgba(251, 113, 133, 0.92), rgba(245, 158, 11, 0.92));
+      background: linear-gradient(90deg, rgba(251, 113, 133, 0.94), rgba(245, 158, 11, 0.94));
       color: #fff;
       font-weight: 800;
       font-size: 0.9rem;
@@ -160,16 +159,15 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* オーバーレイ（タイトル・学習リザルト） */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(8, 12, 22, 0.85);
-      backdrop-filter: blur(5px);
+      background: rgba(8, 12, 22, 0.89);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 10px;
       z-index: 10;
     }
 
@@ -179,17 +177,19 @@
 
     .modal {
       width: 100%;
-      max-width: 720px;
+      max-width: 940px;
+      max-height: 97%;
+      overflow-y: auto;
       background: #111829;
       border: 1px solid #304269;
       border-radius: 12px;
-      padding: 18px 22px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      padding: 13px 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
     }
 
     .modal h2 {
-      margin: 0 0 8px;
-      font-size: 1.32rem;
+      margin: 0 0 3px;
+      font-size: 1.15rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -197,29 +197,178 @@
     }
 
     .modal p {
-      margin: 6px 0;
-      font-size: 0.88rem;
+      margin: 3px 0;
+      font-size: 0.79rem;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.38;
+    }
+
+    /* ===== スマブラ風 12キャラ＋ランダム選択ボード＆おはじき ===== */
+    .char-board {
+      position: relative;
+      margin: 8px 0 7px;
+      padding: 7px;
+      background: #0a101d;
+      border: 1px solid #263556;
+      border-radius: 10px;
+    }
+
+    .char-select-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .char-slot {
+      position: relative;
+      background: linear-gradient(180deg, #162038 0%, #0e1526 100%);
+      border: 2px solid #2b3c63;
+      border-radius: 8px;
+      padding: 4px 4px 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .char-slot.slot-random {
+      grid-column: span 2;
+      justify-content: center;
+    }
+
+    .char-slot:hover {
+      border-color: #64748b;
+      transform: translateY(-1px);
+    }
+
+    .char-slot.has-p1 {
+      border-color: var(--p1);
+      box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.2);
+    }
+
+    .char-slot.has-cpu {
+      border-color: var(--p2);
+      box-shadow: inset 0 0 16px rgba(251, 113, 133, 0.2);
+    }
+
+    .char-slot.has-p1.has-cpu {
+      border-color: #c084fc;
+      box-shadow: inset 0 0 16px rgba(192, 132, 252, 0.28);
+    }
+
+    .char-slot canvas {
+      width: 100%;
+      max-width: 84px;
+      height: 54px;
+      display: block;
+    }
+
+    .char-slot-name {
+      font-weight: 800;
+      font-size: 0.72rem;
+      margin-top: 1px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .char-slot-role {
+      font-size: 0.61rem;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .puck {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+      cursor: grab;
+      z-index: 20;
+      transform: translate(-50%, -50%);
+      transition: left 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: none;
+    }
+
+    .puck::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 6px;
+      width: 15px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.48);
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .puck-p1 {
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #0284c7 68%, #075985 100%);
+      color: #ffffff;
+      border: 2.5px solid #e0f2fe;
+      box-shadow: 0 5px 14px rgba(56, 189, 248, 0.55), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .puck-cpu {
+      background: radial-gradient(circle at 35% 30%, #fda4af, #e11d48 68%, #881337 100%);
+      color: #ffffff;
+      border: 2.5px solid #ffe4e6;
+      box-shadow: 0 5px 14px rgba(251, 113, 133, 0.55), inset 0 -3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .puck.holding {
+      cursor: grabbing;
+      transition: none;
+      transform: translate(-50%, -58%) scale(1.18);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.7), 0 0 18px rgba(250, 204, 21, 0.85);
+      z-index: 30;
+    }
+
+    .puck.pass-through {
+      pointer-events: none;
+    }
+
+    .char-preview-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .preview-card {
+      background: #0c1220;
+      border: 1px solid #243252;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      line-height: 1.38;
     }
 
     .report-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 12px 0;
+      gap: 8px;
+      margin: 6px 0;
     }
 
     .report-box {
       background: #0c1220;
       border: 1px solid #243252;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 7px 10px;
     }
 
     .report-box h3 {
-      margin: 0 0 6px;
-      font-size: 0.8rem;
+      margin: 0 0 4px;
+      font-size: 0.74rem;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -228,8 +377,8 @@
     .report-list {
       margin: 0;
       padding-left: 16px;
-      font-size: 0.82rem;
-      line-height: 1.55;
+      font-size: 0.76rem;
+      line-height: 1.42;
     }
 
     .new-skill-badge {
@@ -239,25 +388,25 @@
       color: var(--accent);
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       margin: 2px 4px 2px 0;
     }
 
     .modal-actions {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 7px;
       flex-wrap: wrap;
     }
 
-    /* 下部ダッシュボード */
     .dashboard {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 1fr;
       gap: 10px;
     }
 
@@ -290,7 +439,7 @@
       border: 1px solid #222e4a;
       border-radius: 6px;
       padding: 4px 5px;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -361,16 +510,16 @@
 
     .controls-bar {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1100px;
       background: var(--panel);
       border: 1px solid var(--panel-border);
       border-radius: 10px;
       padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: 6px 13px;
       align-items: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #cbd5e1;
     }
 
@@ -382,17 +531,20 @@
       border-radius: 4px;
       padding: 1px 5px;
       font-family: Consolas, monospace;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: #f8fafc;
       margin: 0 2px;
     }
 
     @media (max-width: 900px) {
-      .dashboard {
+      .dashboard, .report-grid, .char-preview-strip {
         grid-template-columns: 1fr;
       }
-      .report-grid {
-        grid-template-columns: 1fr;
+      .char-select-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .char-slot.slot-random {
+        grid-column: span 1;
       }
       .skills-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -404,21 +556,23 @@
   <header>
     <div class="title-area">
       <h1>ADAPTIVE DUEL</h1>
-      <span class="subtitle">戦うほど技を覚え、あなたの癖を見抜く学習進化型 2D ストック対戦</span>
+      <span class="subtitle">学習進化型CPU × 12人の完全個性ファイター</span>
     </div>
     <div class="top-controls">
-      <span id="matchBadge" style="font-size:0.8rem;color:#93c5fd;font-weight:700;">MATCH 1 / CPU Lv.1</span>
+      <span id="matchBadge" style="font-size:0.78rem;color:#93c5fd;font-weight:700;">MATCH 1 / CPU Lv.1</span>
+      <button id="btnCharSelect">🎮 キャラ選択</button>
       <select id="stageSelect" title="ステージ選択">
-        <option value="battlefield">ステージ: 戦場 (3足場)</option>
-        <option value="small">ステージ: 小戦場 (2足場)</option>
-        <option value="final">ステージ: 終点 (足場なし)</option>
+        <option value="battlefield">戦場 (3足場)</option>
+        <option value="small">小戦場 (2足場)</option>
+        <option value="final">終点 (足場なし)</option>
       </select>
       <select id="stockSelect" title="ストック数">
-        <option value="2">2ストック</option>
         <option value="3">3ストック</option>
+        <option value="2">2ストック</option>
+        <option value="5">5ストック</option>
       </select>
-      <button id="btnSound">🔊 SE: ON</button>
-      <button id="btnRestartMatch">↺ 試合やり直し</button>
+      <button id="btnSound">🔊 SE</button>
+      <button id="btnRestartMatch">↺ やり直し</button>
       <button id="btnResetCpu" class="danger">🧠 CPU記憶リセット</button>
     </div>
   </header>
@@ -434,8 +588,8 @@
   <div class="dashboard">
     <div class="card">
       <div class="card-title">
-        <span>CPU 習得スキル（連発で試合中にも即覚醒！）</span>
-        <span id="skillCountLabel" style="color:var(--p2);">1 / 10 習得</span>
+        <span>CPU 習得スキル（初期: 弱攻撃 / 連発で試合中覚醒）</span>
+        <span id="skillCountLabel" style="color:var(--p2);">0 / 10 習得</span>
       </div>
       <div class="skills-grid" id="skillsGrid"></div>
     </div>
@@ -446,7 +600,7 @@
         <span id="adaptRateLabel" style="color:var(--accent);">適応度 0%</span>
       </div>
       <div id="habitsList">
-        <div style="font-size:0.76rem;color:var(--muted);">対戦データ収集中…技を当てたり立ち回ると癖を学習します。</div>
+        <div style="font-size:0.75rem;color:var(--muted);">対戦データ収集中…技や立ち回りで癖を学習します。</div>
       </div>
     </div>
 
@@ -459,20 +613,16 @@
     </div>
   </div>
 
-  <div class="controls-bar">
+  <div class="controls-bar" id="controlsBar">
     <span><strong style="color:var(--p1);">1P操作:</strong></span>
-    <span><kbd>A</kbd><kbd>D</kbd> 移動</span>
-    <span><kbd>W</kbd> ジャンプ(2段)</span>
-    <span><kbd>S</kbd> ガード / 急降下 (<kbd>S</kbd>2回で足場降り)</span>
+    <span><kbd>A</kbd><kbd>D</kbd> 移動(空中も振向可)</span>
+    <span><kbd>W</kbd> ジャンプ(キャラで回数変化)</span>
+    <span><kbd>S</kbd> ガード/急降下 (<kbd>S</kbd>2回で足場降り)</span>
     <span><kbd>Shift</kbd> 回避</span>
-    <span><kbd>J</kbd> 弱(3連)</span>
-    <span><kbd>K</kbd> 強スマッシュ</span>
-    <span><kbd>空中でS+K</kbd> メテオ</span>
-    <span><kbd>U</kbd> 飛び道具</span>
-    <span><kbd>I</kbd> 対空/復帰</span>
-    <span><kbd>O</kbd> 突進</span>
+    <span id="charMovesHint"></span>
+    <span><kbd>空中 S+K</kbd> メテオ</span>
     <span><kbd>H</kbd> 投げ</span>
-    <span><strong style="color:#fde047;">崖掴まり中:</strong> 内側(登り) / <kbd>W</kbd>(ジャンプ) / <kbd>J</kbd><kbd>K</kbd>(崖攻撃) / <kbd>Shift</kbd>(崖回避) / 外側(離す)</span>
+    <span><strong style="color:#fde047;">崖中:</strong> 内側(登り) / <kbd>W</kbd>(跳ぶ) / <kbd>J</kbd><kbd>K</kbd>(攻撃) / <kbd>Shift</kbd>(回避) / 外側(離す)</span>
   </div>
 
   <script>
@@ -484,9 +634,10 @@
       const W = 1000;
       const H = 560;
 
-      // ===== Web Audio API 効果音 =====
+      // ===== Web Audio API リッチシンセ効果音（キャラ別音色＋ノイズ打撃） =====
       let soundEnabled = true;
       let audioCtx = null;
+      let noiseBuffer = null;
 
       function ensureAudio() {
         if (!soundEnabled) return null;
@@ -497,18 +648,24 @@
         if (audioCtx && audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
         }
+        if (audioCtx && !noiseBuffer) {
+          const len = Math.floor(audioCtx.sampleRate * 0.6);
+          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
         return audioCtx;
       }
 
-      function playTone(freq, endFreq, duration, type = "sine", gainVal = 0.12) {
+      function playTone(freq, endFreq, duration, type = "sine", gainVal = 0.12, delay = 0) {
         const ac = ensureAudio();
         if (!ac) return;
-        const now = ac.currentTime;
+        const now = ac.currentTime + delay;
         const osc = ac.createOscillator();
         const gain = ac.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + duration);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(24, endFreq), now + duration);
         gain.gain.setValueAtTime(gainVal, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
         osc.connect(gain);
@@ -517,33 +674,578 @@
         osc.stop(now + duration);
       }
 
+      function playNoise(duration, filterFreq = 1200, filterType = "bandpass", gainVal = 0.16, q = 1.2, delay = 0) {
+        const ac = ensureAudio();
+        if (!ac || !noiseBuffer) return;
+        const now = ac.currentTime + delay;
+        const src = ac.createBufferSource();
+        src.buffer = noiseBuffer;
+        const filter = ac.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(filterFreq, now);
+        filter.Q.setValueAtTime(q, now);
+        const gain = ac.createGain();
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ac.destination);
+        src.start(now);
+        src.stop(now + duration);
+      }
+
+      const SOUND_PROFILES = {
+        martial: { hitOsc: "triangle", baseHz: 260, shootHz: 520, shootType: "sawtooth" },
+        cyber:   { hitOsc: "square",   baseHz: 420, shootHz: 940, shootType: "square" },
+        trick:   { hitOsc: "triangle", baseHz: 340, shootHz: 620, shootType: "triangle" },
+        heavy:   { hitOsc: "sawtooth", baseHz: 105, shootHz: 160, shootType: "sawtooth" },
+        ninja:   { hitOsc: "sawtooth", baseHz: 520, shootHz: 1180, shootType: "triangle" },
+        ice:     { hitOsc: "sine",     baseHz: 780, shootHz: 1320, shootType: "sine" },
+        thunder: { hitOsc: "square",   baseHz: 610, shootHz: 1100, shootType: "sawtooth" },
+        knight:  { hitOsc: "sawtooth", baseHz: 460, shootHz: 740, shootType: "sawtooth" },
+        bomb:    { hitOsc: "square",   baseHz: 190, shootHz: 360, shootType: "square" },
+        fire:    { hitOsc: "sawtooth", baseHz: 220, shootHz: 440, shootType: "sawtooth" },
+        space:   { hitOsc: "sine",     baseHz: 480, shootHz: 690, shootType: "sine" },
+        dark:    { hitOsc: "sawtooth", baseHz: 180, shootHz: 410, shootType: "triangle" }
+      };
+
       const SFX = {
-        hitLight: () => playTone(260, 95, 0.08, "triangle", 0.14),
-        hitHeavy: () => playTone(165, 40, 0.22, "sawtooth", 0.18),
-        meteor: () => {
-          playTone(220, 48, 0.24, "sawtooth", 0.22);
-          setTimeout(() => playTone(120, 35, 0.22, "square", 0.14), 45);
+        puckPick: () => {
+          playTone(620, 1080, 0.045, "triangle", 0.13);
+          playNoise(0.02, 3200, "highpass", 0.08);
         },
-        fatal: () => {
-          playTone(130, 32, 0.35, "sawtooth", 0.25);
-          playTone(540, 120, 0.26, "square", 0.14);
+        puckPlace: () => {
+          playNoise(0.036, 2900, "bandpass", 0.30, 1.5);
+          playTone(1900, 310, 0.052, "triangle", 0.24);
+          playTone(920, 480, 0.045, "sine", 0.16);
         },
-        shoot: () => playTone(520, 200, 0.11, "square", 0.08),
-        jump: () => playTone(220, 440, 0.09, "sine", 0.07),
-        guard: () => playTone(680, 460, 0.07, "triangle", 0.1),
-        grab: () => playTone(320, 140, 0.12, "square", 0.11),
-        ledge: () => playTone(380, 520, 0.06, "sine", 0.07),
+        hitByChar: (char, isHeavy, isMeteor, isFatal) => {
+          const sp = SOUND_PROFILES[char?.soundType] || SOUND_PROFILES.martial;
+          if (isFatal) {
+            playNoise(0.28, 600, "lowpass", 0.34);
+            playTone(sp.baseHz * 0.7, 34, 0.34, "sawtooth", 0.28);
+            playTone(980, 180, 0.22, "square", 0.14);
+            return;
+          }
+          if (isMeteor) {
+            playNoise(0.20, 480, "lowpass", 0.28);
+            playTone(sp.baseHz * 1.1, 42, 0.24, "sawtooth", 0.24);
+            playTone(160, 45, 0.22, "square", 0.15, 0.03);
+            return;
+          }
+          if (isHeavy) {
+            playNoise(0.14, 900, "bandpass", 0.24);
+            playTone(sp.baseHz * 0.9, 46, 0.19, sp.hitOsc, 0.20);
+            if (char?.soundType === "knight") playTone(1450, 880, 0.12, "triangle", 0.12);
+            if (char?.soundType === "ice") playTone(1760, 2200, 0.11, "sine", 0.11);
+          } else {
+            playNoise(0.06, 1700, "bandpass", 0.16);
+            playTone(sp.baseHz * 1.15, 85, 0.08, sp.hitOsc, 0.13);
+            if (char?.soundType === "ninja" || char?.soundType === "knight") {
+              playTone(1500, 920, 0.05, "triangle", 0.07);
+            }
+          }
+        },
+        shootByChar: (char) => {
+          const sp = SOUND_PROFILES[char?.soundType] || SOUND_PROFILES.martial;
+          if (char?.soundType === "cyber" || char?.soundType === "thunder") {
+            playTone(sp.shootHz, 240, 0.11, sp.shootType, 0.10);
+            playNoise(0.05, 3400, "highpass", 0.07);
+          } else if (char?.soundType === "ice") {
+            playTone(1420, 980, 0.11, "sine", 0.10);
+            playTone(2100, 1600, 0.09, "triangle", 0.06);
+          } else if (char?.soundType === "ninja") {
+            playNoise(0.05, 3600, "bandpass", 0.14, 2.0);
+            playTone(1250, 520, 0.06, "triangle", 0.09);
+          } else if (char?.soundType === "heavy" || char?.soundType === "fire") {
+            playNoise(0.12, 520, "lowpass", 0.18);
+            playTone(sp.shootHz, 70, 0.14, "sawtooth", 0.12);
+          } else if (char?.soundType === "space") {
+            playTone(420, 860, 0.14, "sine", 0.10);
+            playTone(210, 430, 0.14, "triangle", 0.07);
+          } else {
+            playTone(sp.shootHz, 190, 0.10, sp.shootType, 0.09);
+          }
+        },
+        trapSet: () => {
+          playTone(420, 760, 0.07, "triangle", 0.10);
+          playNoise(0.03, 2400, "bandpass", 0.09);
+        },
+        explode: () => {
+          playNoise(0.28, 520, "lowpass", 0.30);
+          playTone(150, 28, 0.28, "sawtooth", 0.22);
+          playTone(95, 25, 0.24, "square", 0.14, 0.03);
+        },
+        warp: () => {
+          playNoise(0.06, 2600, "highpass", 0.12);
+          playTone(920, 320, 0.09, "sine", 0.11);
+        },
+        armor: () => {
+          playNoise(0.05, 800, "lowpass", 0.15);
+          playTone(190, 130, 0.09, "square", 0.14);
+        },
+        jump: (char) => {
+          const pitch = char?.soundType === "heavy" ? 140 : char?.soundType === "ninja" ? 320 : 230;
+          playTone(pitch, pitch * 2.1, 0.085, "sine", 0.07);
+        },
+        guard: () => {
+          playNoise(0.03, 2200, "bandpass", 0.08);
+          playTone(720, 480, 0.07, "triangle", 0.11);
+        },
+        ledge: () => playTone(380, 560, 0.06, "sine", 0.07),
         ko: () => {
-          playTone(190, 32, 0.45, "sawtooth", 0.24);
-          setTimeout(() => playTone(115, 28, 0.38, "triangle", 0.16), 70);
+          playNoise(0.45, 420, "lowpass", 0.36);
+          playTone(210, 30, 0.48, "sawtooth", 0.26);
+          playTone(120, 26, 0.40, "triangle", 0.18, 0.06);
         },
         learn: () => {
-          playTone(440, 660, 0.12, "triangle", 0.12);
-          setTimeout(() => playTone(660, 920, 0.2, "triangle", 0.14), 100);
+          playTone(440, 660, 0.11, "triangle", 0.12);
+          playTone(660, 880, 0.13, "triangle", 0.13, 0.09);
+          playTone(880, 1180, 0.18, "triangle", 0.13, 0.18);
         }
       };
 
-      // ===== ステージ定義（3種類） =====
+      // ===== 12体の完全個性キャラクター定義（大きさ・速度・重力・ジャンプ数・全技が固有！） =====
+      const CHAR_DEFS = {
+        striker: {
+          id: "striker", name: "ブレイズ", role: "熱血バランス", soundType: "martial",
+          color: "#38bdf8", accent: "#bae6fd", altColor: "#0ea5e9", altAccent: "#f43f5e",
+          w: 34, h: 54, drawScale: 1.0, weight: 1.0, moveSpeed: 315,
+          jumpPower: 520, airJumpPower: 480, maxJumps: 2, gravity: 1320, maxFall: 740, groundFriction: 1900,
+          jLabel: "マッハ3連拳", kLabel: "爆熱パンチ", lLabel: "後ろ回し蹴り",
+          uLabel: "気弾", iLabel: "昇龍拳", oLabel: "疾風蹴り",
+          desc: "王道の格闘家。素直な動きで3段コンボと炎スマッシュが扱いやすい。",
+          projMode: "bolt", projCooldown: 0.55, rushMode: "dash"
+        },
+        gunner: {
+          id: "gunner", name: "ピコット", role: "遠距離射撃ロボ", soundType: "cyber",
+          color: "#34d399", accent: "#a7f3d0", altColor: "#10b981", altAccent: "#fde047",
+          w: 30, h: 48, drawScale: 0.90, weight: 0.84, moveSpeed: 275,
+          jumpPower: 485, airJumpPower: 455, maxJumps: 2, gravity: 1220, maxFall: 690, groundFriction: 1700,
+          jLabel: "パルス弾撃ち", kLabel: "極太レーザー砲", lLabel: "背面ジェット噴射",
+          uLabel: "連射レーザー", iLabel: "ホバー上昇", oLabel: "反動チャージ砲",
+          desc: "JもKもビーム射撃！遠距離レーザーと反動バックステップで弾幕を張る。",
+          projMode: "laser", projCooldown: 0.34, rushMode: "recoilShot"
+        },
+        trapper: {
+          id: "trapper", name: "ニャンクス", role: "地雷＆鞭テクニカル", soundType: "trick",
+          color: "#a78bfa", accent: "#ddd6fe", altColor: "#c084fc", altAccent: "#f472b6",
+          w: 32, h: 50, drawScale: 0.95, weight: 0.93, moveSpeed: 330,
+          jumpPower: 530, airJumpPower: 500, maxJumps: 2, gravity: 1280, maxFall: 720, groundFriction: 2000,
+          jLabel: "ネコ爪3連", kLabel: "起爆ハンマー", lLabel: "長い尻尾ムチ",
+          uLabel: "びっくり地雷", iLabel: "ワイヤー跳躍", oLabel: "時限ボム投げ",
+          desc: "地雷3個とボムを設置！Kのハンマーで周囲の自分の地雷を強制起爆できる。",
+          projMode: "trap", projCooldown: 0.60, rushMode: "bombThrow"
+        },
+        titan: {
+          id: "titan", name: "ゴルム", role: "超大型アーマー", soundType: "heavy",
+          color: "#fb923c", accent: "#fed7aa", altColor: "#ef4444", altAccent: "#fde047",
+          w: 50, h: 72, drawScale: 1.40, weight: 1.56, moveSpeed: 205,
+          jumpPower: 465, airJumpPower: 415, maxJumps: 2, gravity: 1620, maxFall: 860, groundFriction: 2400,
+          jLabel: "怪力2連パンチ", kLabel: "両側大地震", lLabel: "背面ボディプレス",
+          uLabel: "巨大岩投げ", iLabel: "ロケット上昇", oLabel: "アーマー突進",
+          desc: "超デカくて重い！足は遅いが全キャラ最強の吹っ飛ばしと両側地震攻撃を持つ。",
+          projMode: "rock", projCooldown: 0.88, rushMode: "armorTackle"
+        },
+        hayate: {
+          id: "hayate", name: "ハヤテ", role: "神速3段跳び忍者", soundType: "ninja",
+          color: "#2dd4bf", accent: "#99f6e4", altColor: "#14b8a6", altAccent: "#f43f5e",
+          w: 26, h: 44, drawScale: 0.84, weight: 0.80, moveSpeed: 420,
+          jumpPower: 560, airJumpPower: 505, maxJumps: 3, gravity: 1380, maxFall: 770, groundFriction: 2600,
+          jLabel: "超速クナイ斬", kLabel: "踏み込み居合", lLabel: "背面手裏剣斬",
+          uLabel: "3方向手裏剣", iLabel: "空蝉ワープ上昇", oLabel: "瞬歩ワープ斬",
+          desc: "最小・最速・3段ジャンプ！Kで踏み込み居合斬り、Uで3方向手裏剣、Oで背後へワープ。",
+          projMode: "shuriken", projCooldown: 0.44, rushMode: "warpSlash"
+        },
+        yukina: {
+          id: "yukina", name: "ユキナ", role: "氷上滑走メイジ", soundType: "ice",
+          color: "#67e8f9", accent: "#cffafe", altColor: "#818cf8", altAccent: "#e0e7ff",
+          w: 32, h: 52, drawScale: 0.98, weight: 0.88, moveSpeed: 310,
+          jumpPower: 500, airJumpPower: 475, maxJumps: 2, gravity: 1120, maxFall: 640, groundFriction: 620,
+          jLabel: "氷晶ショット斬", kLabel: "巨大氷柱召喚", lLabel: "背面フロスト波",
+          uLabel: "凍結クリスタル", iLabel: "雪風リフト", oLabel: "吹雪ブリザード",
+          desc: "氷の上を滑るように移動！Kで前方に巨大氷柱を突き上げ、攻撃で相手をスローに。",
+          projMode: "ice", projCooldown: 0.56, rushMode: "blizzard"
+        },
+        volt: {
+          id: "volt", name: "ボルト", role: "稲妻スピード", soundType: "thunder",
+          color: "#facc15", accent: "#fef08a", altColor: "#eab308", altAccent: "#38bdf8",
+          w: 30, h: 50, drawScale: 0.94, weight: 0.90, moveSpeed: 380,
+          jumpPower: 535, airJumpPower: 495, maxJumps: 2, gravity: 1360, maxFall: 750, groundFriction: 2300,
+          jLabel: "電撃スパーク", kLabel: "上空から落雷", lLabel: "放電バックキック",
+          uLabel: "波状サンダー弾", iLabel: "稲妻ワープ上昇", oLabel: "爆速雷突進",
+          desc: "Kで少し前の上空から落雷！Uの電撃弾は上下に波打って飛ぶ超高速ファイター。",
+          projMode: "thunder", projCooldown: 0.42, rushMode: "thunderDash"
+        },
+        alice: {
+          id: "alice", name: "アリス", role: "鉄壁の剣盾騎士", soundType: "knight",
+          color: "#f472b6", accent: "#fbcfe8", altColor: "#ec4899", altAccent: "#fde047",
+          w: 38, h: 58, drawScale: 1.12, weight: 1.16, moveSpeed: 265,
+          jumpPower: 485, airJumpPower: 445, maxJumps: 2, gravity: 1380, maxFall: 760, groundFriction: 2100,
+          jLabel: "長剣2連斬り", kLabel: "聖剣エクスカリバー", lLabel: "盾バックアタック",
+          uLabel: "三日月剣波", iLabel: "天空回転斬り", oLabel: "無敵盾バッシュ",
+          desc: "シールドが超頑丈！Kの聖剣はリーチが圧倒的で、Oはアーマー付きで突進する。",
+          projMode: "swordBeam", projCooldown: 0.58, rushMode: "shieldBash"
+        },
+        mogu: {
+          id: "mogu", name: "モグ博士", role: "爆破＆ドリル発明家", soundType: "bomb",
+          color: "#fbbf24", accent: "#fde68a", altColor: "#d97706", altAccent: "#38bdf8",
+          w: 28, h: 44, drawScale: 0.86, weight: 0.94, moveSpeed: 285,
+          jumpPower: 485, airJumpPower: 455, maxJumps: 2, gravity: 1320, maxFall: 740, groundFriction: 1950,
+          jLabel: "スパナ叩き", kLabel: "大爆発ダイナマイト", lLabel: "バック爆風噴射",
+          uLabel: "跳ねるバウンド爆弾", iLabel: "高速ドリル上昇", oLabel: "ロケットハンマー",
+          desc: "小柄な爆弾王！Kで超範囲の爆発を起こし、Uは床を跳ね回る爆弾を投げ続ける。",
+          projMode: "bounceBomb", projCooldown: 0.68, rushMode: "hammerDash"
+        },
+        draco: {
+          id: "draco", name: "ドラコ", role: "4段羽ばたき竜", soundType: "fire",
+          color: "#f87171", accent: "#fecaca", altColor: "#ea580c", altAccent: "#fde047",
+          w: 40, h: 58, drawScale: 1.16, weight: 1.10, moveSpeed: 295,
+          jumpPower: 480, airJumpPower: 430, maxJumps: 4, gravity: 1180, maxFall: 660, groundFriction: 1750,
+          jLabel: "ドラゴンクロー", kLabel: "灼熱ファイアブレス", lLabel: "炎の尻尾振り",
+          uLabel: "火炎ブレス弾", iLabel: "竜の翼上昇", oLabel: "ドラゴン急襲ダイブ",
+          desc: "空中ジャンプ4回（合計4段跳び）で空中自在！Kは目の前を焼き払う巨大な炎の渦。",
+          projMode: "fire", projCooldown: 0.52, rushMode: "dragonDive"
+        },
+        luna: {
+          id: "luna", name: "ルナ", role: "超低重力・星魔法", soundType: "space",
+          color: "#818cf8", accent: "#c7d2fe", altColor: "#6366f1", altAccent: "#f472b6",
+          w: 30, h: 50, drawScale: 0.94, weight: 0.82, moveSpeed: 300,
+          jumpPower: 465, airJumpPower: 450, maxJumps: 3, gravity: 780, maxFall: 490, groundFriction: 1400,
+          jLabel: "周囲スターダスト", kLabel: "重力ブラックホール", lLabel: "背面流れ星弾",
+          uLabel: "巨大重力オーブ", iLabel: "反重力ワープ", oLabel: "流星ワープ突撃",
+          desc: "超低重力＋3段ジャンプでふわふわ滞空！Jは前後全方位判定、Lは後ろへ星弾を撃つ。",
+          projMode: "gravity", projCooldown: 0.76, rushMode: "meteorWarp"
+        },
+        crow: {
+          id: "crow", name: "クロウ", role: "吸血＆闇の斬撃", soundType: "dark",
+          color: "#c084fc", accent: "#e9d5ff", altColor: "#9333ea", altAccent: "#ef4444",
+          w: 34, h: 54, drawScale: 1.0, weight: 0.94, moveSpeed: 340,
+          jumpPower: 525, airJumpPower: 490, maxJumps: 2, gravity: 1260, maxFall: 710, groundFriction: 2050,
+          jLabel: "吸血爪連撃", kLabel: "巨大闇の大鎌", lLabel: "闇翼バック斬り",
+          uLabel: "追尾コウモリ", iLabel: "ナイト飛行", oLabel: "影すり抜け突進",
+          desc: "攻撃を当てるたび自分の％を回復する吸血鬼！Oは敵をすり抜けながら斬り抜ける。",
+          projMode: "bat", projCooldown: 0.60, rushMode: "shadowRush"
+        }
+      };
+
+      const CHAR_LIST = Object.values(CHAR_DEFS);
+
+      // ===== 12キャラの親しみやすいビジュアル描画 =====
+      function drawCharacterSprite(cctx, charId, opts = {}) {
+        const c = CHAR_DEFS[charId] || CHAR_DEFS.striker;
+        const facing = opts.facing ?? 1;
+        const bodyColor = opts.flash ? "#ffffff" : opts.broken ? "#94a3b8" : (opts.useAlt ? c.altColor : c.color);
+        const accentColor = opts.useAlt ? c.altAccent : c.accent;
+        const t = opts.time || 0;
+        const legSwing = opts.legSwing || 0;
+        const armX = opts.armX ?? facing * 13;
+        const armY = opts.armY ?? 2;
+        const isBair = opts.isBair || false;
+        const tailWhip = opts.tailWhip || false;
+
+        cctx.save();
+        cctx.strokeStyle = "#0f172a";
+        cctx.lineWidth = 2;
+        cctx.lineJoin = "round";
+
+        const drawFeet = (footColor, w = 8, h = 9, y = 17) => {
+          cctx.fillStyle = footColor;
+          if (isBair) {
+            cctx.beginPath();
+            cctx.roundRect(facing > 0 ? -25 : 6, 8, 19, h, 4);
+            cctx.fill();
+            cctx.stroke();
+          } else {
+            cctx.beginPath();
+            cctx.roundRect(-w - 1 + legSwing, y, w, h, 3);
+            cctx.roundRect(2 - legSwing, y, w, h, 3);
+            cctx.fill();
+            cctx.stroke();
+          }
+        };
+
+        const drawEye = (eyeColor, ex = 5, ey = -16, r = 2.4) => {
+          cctx.fillStyle = eyeColor;
+          cctx.beginPath();
+          cctx.ellipse(facing * ex, ey, r * 0.9, r * 1.3, 0, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.fillStyle = "#ffffff";
+          cctx.beginPath();
+          cctx.arc(facing * (ex + 0.6), ey - 1.1, 0.9, 0, Math.PI * 2);
+          cctx.fill();
+        };
+
+        if (charId === "striker") {
+          const wave = Math.sin(t * 10) * 3;
+          cctx.fillStyle = "#ef4444";
+          cctx.beginPath();
+          cctx.moveTo(-facing * 4, -5);
+          cctx.quadraticCurveTo(-facing * 18, -8 + wave, -facing * 26, -2 + wave);
+          cctx.lineTo(-facing * 22, 5 + wave);
+          cctx.quadraticCurveTo(-facing * 12, 2, -facing * 4, 0);
+          cctx.closePath();
+          cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath();
+          cctx.moveTo(-facing * 8, -26); cctx.lineTo(-facing * 2, -35); cctx.lineTo(facing * 4, -27);
+          cctx.lineTo(facing * 10, -33); cctx.lineTo(facing * 11, -21); cctx.lineTo(-facing * 12, -20);
+          cctx.closePath(); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = opts.flash ? "#ffffff" : "#fef3c7";
+          cctx.beginPath(); cctx.arc(0, -16, 12, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#ef4444"; cctx.fillRect(-11, -24, 22, 4);
+          drawEye("#0f172a");
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-11, -5, 22, 23, 6); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#ffffff"; cctx.fillRect(-3, -4, 6, 21);
+
+          drawFeet("#ef4444");
+          cctx.fillStyle = "#f8fafc";
+          cctx.beginPath(); cctx.arc(armX, armY, 6, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "gunner") {
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-9, -37, 6, 13, 3); cctx.roundRect(3, -37, 6, 13, 3); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath(); cctx.arc(-6, -37, 2.5, 0, Math.PI * 2); cctx.arc(6, -37, 2.5, 0, Math.PI * 2); cctx.fill();
+
+          cctx.fillStyle = "#f8fafc";
+          cctx.beginPath(); cctx.roundRect(-13, -27, 26, 21, 9); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#0f172a";
+          cctx.beginPath(); cctx.roundRect(facing > 0 ? -4 : -11, -23, 15, 11, 5); cctx.fill();
+          cctx.fillStyle = "#34d399";
+          cctx.beginPath(); cctx.arc(facing * 4, -17.5, 3, 0, Math.PI * 2); cctx.arc(facing * 9, -17.5, 2.2, 0, Math.PI * 2); cctx.fill();
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-11, -5, 22, 22, 7); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath(); cctx.arc(0, 5, 4.5, 0, Math.PI * 2); cctx.fill();
+
+          drawFeet("#64748b");
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.roundRect(armX - 7, armY - 5, 16, 10, 4); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fde047"; cctx.fillRect(facing > 0 ? armX + 6 : armX - 8, armY - 3, 3, 6);
+
+        } else if (charId === "trapper") {
+          const wag = Math.sin(t * 7) * 4;
+          cctx.strokeStyle = bodyColor;
+          cctx.lineWidth = tailWhip ? 6 : 4;
+          cctx.lineCap = "round";
+          cctx.beginPath(); cctx.moveTo(-facing * 8, 12);
+          if (tailWhip) cctx.quadraticCurveTo(-facing * 24, 2, -facing * 44, -2);
+          else cctx.quadraticCurveTo(-facing * 20, 12 + wag, -facing * 22, 0 + wag);
+          cctx.stroke(); cctx.strokeStyle = "#0f172a"; cctx.lineWidth = 2;
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath();
+          cctx.moveTo(-11, -20); cctx.lineTo(-13, -34); cctx.lineTo(-2, -26); cctx.closePath();
+          cctx.moveTo(11, -20); cctx.lineTo(13, -34); cctx.lineTo(2, -26); cctx.closePath();
+          cctx.fill(); cctx.stroke();
+
+          cctx.beginPath(); cctx.arc(0, -16, 12.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#1e1b4b";
+          cctx.beginPath(); cctx.arc(facing * 2, -15, 9, 0, Math.PI * 2); cctx.fill();
+          drawEye("#facc15", 5, -16, 2.3);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.moveTo(-13, 18); cctx.lineTo(-10, -4); cctx.lineTo(10, -4); cctx.lineTo(13, 18); cctx.closePath(); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#facc15"; cctx.beginPath(); cctx.arc(0, 6, 3.5, 0, Math.PI * 2); cctx.fill();
+
+          drawFeet("#312e81", 7);
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX, armY, 5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "titan") {
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(-11, -27, 6.5, 0, Math.PI * 2); cctx.arc(11, -27, 6.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-14, -29, 28, 22, 8); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.ellipse(facing * 4, -14, 7, 5, 0, 0, Math.PI * 2); cctx.fill();
+          cctx.fillStyle = "#0f172a";
+          cctx.beginPath(); cctx.arc(facing * 6, -15, 2.2, 0, Math.PI * 2); cctx.arc(facing * 3, -21, 2.2, 0, Math.PI * 2); cctx.fill();
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-16, -6, 32, 26, 9); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.ellipse(0, 8, 9, 9, 0, 0, Math.PI * 2); cctx.fill();
+
+          drawFeet("#9a3412", 10, 10, 19);
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX * 1.15, armY, 8.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "hayate") {
+          const wave = Math.sin(t * 14) * 3;
+          cctx.fillStyle = "#0f766e";
+          cctx.beginPath(); cctx.moveTo(-facing * 6, -16); cctx.lineTo(-facing * 24, -18 + wave); cctx.lineTo(-facing * 20, -11 + wave); cctx.closePath(); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#1e293b";
+          cctx.beginPath(); cctx.arc(0, -16, 11.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.roundRect(facing > 0 ? -1 : -10, -20, 11, 7, 3); cctx.fill();
+          drawEye("#0f172a", 5, -16.5, 2.1);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-10, -5, 20, 22, 5); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#0f172a"; cctx.fillRect(-10, 6, 20, 4);
+
+          drawFeet("#0f172a", 7);
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX, armY, 4.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#e2e8f0";
+          cctx.beginPath(); cctx.moveTo(armX + facing * 3, armY - 3); cctx.lineTo(armX + facing * 15, armY); cctx.lineTo(armX + facing * 3, armY + 3); cctx.closePath(); cctx.fill();
+
+        } else if (charId === "yukina") {
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.arc(0, -14, 11, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          drawEye("#0284c7", 4.5, -14, 2.3);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.moveTo(-16, -21); cctx.lineTo(16, -21); cctx.lineTo(-facing * 2, -39); cctx.closePath(); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#ffffff"; cctx.fillRect(-13, -24, 26, 3);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.moveTo(-13, 18); cctx.lineTo(-9, -4); cctx.lineTo(9, -4); cctx.lineTo(13, 18); cctx.closePath(); cctx.fill(); cctx.stroke();
+          drawFeet("#e0f2fe", 6);
+
+          cctx.strokeStyle = "#e0f2fe"; cctx.lineWidth = 3;
+          cctx.beginPath(); cctx.moveTo(armX - facing * 4, armY + 12); cctx.lineTo(armX + facing * 4, armY - 12); cctx.stroke();
+          cctx.lineWidth = 2; cctx.strokeStyle = "#0f172a"; cctx.fillStyle = "#38bdf8";
+          cctx.beginPath(); cctx.arc(armX + facing * 4, armY - 13, 4.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "volt") {
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath();
+          cctx.moveTo(-8, -24); cctx.lineTo(-14, -37); cctx.lineTo(-2, -28); cctx.closePath();
+          cctx.moveTo(8, -24); cctx.lineTo(14, -37); cctx.lineTo(2, -28); cctx.closePath();
+          cctx.fill(); cctx.stroke();
+
+          cctx.beginPath(); cctx.arc(0, -16, 12, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#0284c7";
+          cctx.beginPath(); cctx.roundRect(facing > 0 ? -2 : -11, -20, 13, 7, 3); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#1e293b";
+          cctx.beginPath(); cctx.roundRect(-11, -5, 22, 22, 6); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#facc15";
+          cctx.beginPath(); cctx.moveTo(-2, -1); cctx.lineTo(3, -1); cctx.lineTo(0, 6); cctx.lineTo(4, 6); cctx.lineTo(-3, 14); cctx.lineTo(-1, 8); cctx.lineTo(-4, 8); cctx.closePath(); cctx.fill();
+
+          drawFeet("#facc15");
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX, armY, 5.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "alice") {
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath(); cctx.moveTo(-facing * 2, -27); cctx.quadraticCurveTo(-facing * 12, -38, -facing * 18, -28); cctx.lineTo(-facing * 8, -24); cctx.closePath(); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#e2e8f0";
+          cctx.beginPath(); cctx.roundRect(-12, -28, 24, 22, 7); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#0f172a"; cctx.fillRect(facing > 0 ? 1 : -10, -20, 9, 4);
+          cctx.fillStyle = bodyColor; cctx.fillRect(facing > 0 ? 5 : -8, -19, 3, 2.5);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-12, -6, 24, 23, 5); cctx.fill(); cctx.stroke();
+          drawFeet("#94a3b8");
+
+          cctx.fillStyle = "#e2e8f0"; cctx.fillRect(armX - 2, armY - 14, 4, 22);
+          cctx.fillStyle = "#facc15";
+          cctx.beginPath(); cctx.roundRect(facing * 5 - 6, -2, 12, 16, 4); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "mogu") {
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.arc(0, -15, 12, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.arc(0, -18, 13, Math.PI, 0); cctx.closePath(); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#38bdf8";
+          cctx.beginPath(); cctx.arc(facing * 5, -15, 4.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#f8fafc";
+          cctx.beginPath(); cctx.roundRect(-12, -5, 24, 23, 5); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = bodyColor; cctx.fillRect(-12, 4, 24, 4);
+
+          drawFeet("#78350f");
+          cctx.fillStyle = "#1e293b";
+          cctx.beginPath(); cctx.arc(armX, armY, 6, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "draco") {
+          const flap = Math.sin(t * 11) * 4;
+          cctx.fillStyle = "#fb923c";
+          cctx.beginPath(); cctx.moveTo(-facing * 7, 0); cctx.lineTo(-facing * 26, -13 + flap); cctx.lineTo(-facing * 19, 7 + flap); cctx.closePath(); cctx.fill(); cctx.stroke();
+
+          cctx.strokeStyle = bodyColor; cctx.lineWidth = 4;
+          cctx.beginPath(); cctx.moveTo(-facing * 8, 12); cctx.lineTo(-facing * 22, 14); cctx.stroke();
+          cctx.lineWidth = 2; cctx.strokeStyle = "#0f172a"; cctx.fillStyle = "#facc15";
+          cctx.beginPath(); cctx.arc(-facing * 23, 13, 4.5, 0, Math.PI * 2); cctx.fill();
+
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath();
+          cctx.moveTo(-6, -24); cctx.lineTo(-10, -35); cctx.lineTo(-1, -26); cctx.closePath();
+          cctx.moveTo(6, -24); cctx.lineTo(10, -35); cctx.lineTo(1, -26); cctx.closePath();
+          cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.arc(0, -16, 12, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          drawEye("#fde047", 5, -16, 2.4);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-11, -5, 22, 22, 6); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fef3c7"; cctx.fillRect(-5, -3, 10, 18);
+
+          drawFeet("#991b1b");
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX, armY, 5.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "luna") {
+          cctx.strokeStyle = "#fde047"; cctx.lineWidth = 2;
+          cctx.beginPath(); cctx.moveTo(0, -28); cctx.lineTo(0, -36); cctx.stroke();
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath(); cctx.arc(0, -37, 3.5, 0, Math.PI * 2); cctx.fill();
+          cctx.strokeStyle = "#0f172a";
+
+          cctx.fillStyle = "rgba(224, 242, 254, 0.35)";
+          cctx.beginPath(); cctx.arc(0, -16, 14, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#fef3c7";
+          cctx.beginPath(); cctx.arc(0, -16, 10, 0, Math.PI * 2); cctx.fill();
+          drawEye("#4f46e5", 4, -16, 2.3);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-11, -4, 22, 21, 7); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#fde047";
+          cctx.beginPath(); cctx.arc(0, 6, 4, 0, Math.PI * 2); cctx.fill();
+
+          drawFeet("#e0e7ff");
+          cctx.fillStyle = accentColor;
+          cctx.beginPath(); cctx.arc(armX, armY, 5.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+
+        } else if (charId === "crow") {
+          const flap = Math.sin(t * 9) * 3;
+          cctx.fillStyle = "#1e1b4b";
+          cctx.beginPath(); cctx.moveTo(-facing * 4, -4); cctx.lineTo(-facing * 23, 12 + flap); cctx.lineTo(-facing * 8, 17); cctx.closePath(); cctx.fill(); cctx.stroke();
+
+          cctx.fillStyle = "#f1f5f9";
+          cctx.beginPath(); cctx.arc(0, -16, 11.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#1e1b4b";
+          cctx.beginPath(); cctx.arc(0, -18, 11.5, Math.PI, 0); cctx.closePath(); cctx.fill();
+          drawEye("#ef4444", 5, -15, 2.3);
+
+          cctx.fillStyle = bodyColor;
+          cctx.beginPath(); cctx.roundRect(-11, -5, 22, 23, 5); cctx.fill(); cctx.stroke();
+          cctx.fillStyle = "#ef4444"; cctx.fillRect(-3, -3, 6, 10);
+
+          drawFeet("#1e1b4b");
+          cctx.fillStyle = "#f8fafc";
+          cctx.beginPath(); cctx.arc(armX, armY, 5.5, 0, Math.PI * 2); cctx.fill(); cctx.stroke();
+        }
+
+        cctx.restore();
+      }
+
+      // ===== ステージ定義 =====
       const STAGES = {
         battlefield: {
           name: "戦場",
@@ -580,16 +1282,17 @@
         return [st.main, ...st.platforms];
       }
 
-      // ===== 技カタログ（CPUが習得できるスキル） =====
+      // ===== CPU 習得スキル =====
       const CPU_SKILLS = [
         { id: "weak", name: "弱攻撃", threshold: 0, realtimeThreshold: 0 },
         { id: "guard", name: "ガード", threshold: 2.5, realtimeThreshold: 4.5 },
-        { id: "jump2", name: "2段ジャンプ", threshold: 3.0, realtimeThreshold: 5.5 },
-        { id: "projectile", name: "飛び道具", threshold: 3.0, realtimeThreshold: 5.0 },
-        { id: "strong", name: "強スマッシュ", threshold: 3.0, realtimeThreshold: 5.0 },
+        { id: "jump2", name: "多段ジャンプ", threshold: 3.0, realtimeThreshold: 5.5 },
+        { id: "projectile", name: "飛び道具/罠", threshold: 3.0, realtimeThreshold: 5.0 },
+        { id: "strong", name: "固有スマッシュ", threshold: 3.0, realtimeThreshold: 5.0 },
+        { id: "bair", name: "空中後ろ", threshold: 2.5, realtimeThreshold: 4.0 },
         { id: "meteor", name: "メテオ", threshold: 2.0, realtimeThreshold: 3.5 },
         { id: "antiAir", name: "対空/復帰", threshold: 2.5, realtimeThreshold: 4.5 },
-        { id: "rush", name: "突進技", threshold: 2.5, realtimeThreshold: 4.5 },
+        { id: "rush", name: "特殊技", threshold: 2.5, realtimeThreshold: 4.5 },
         { id: "dodge", name: "回避", threshold: 2.5, realtimeThreshold: 4.5 },
         { id: "grab", name: "投げ", threshold: 2.0, realtimeThreshold: 4.0 }
       ];
@@ -597,41 +1300,36 @@
       const LEARNABLE_SKILLS = CPU_SKILLS.filter(s => s.id !== "weak");
 
       // ===== 永続記憶 & 設定 =====
-      const STORAGE_KEY = "adaptive_duel_cpu_brain_v2";
-      const SETTINGS_KEY = "adaptive_duel_settings_v2";
+      const STORAGE_KEY = "adaptive_duel_cpu_brain_v3";
+      const SETTINGS_KEY = "adaptive_duel_settings_v4";
 
       let settings = (() => {
         try {
           const raw = localStorage.getItem(SETTINGS_KEY);
-          if (raw) return { stageId: "battlefield", stocks: 2, ...JSON.parse(raw) };
+          if (raw) {
+            return { stageId: "battlefield", stocks: 3, p1Char: "striker", cpuChar: "hayate", ...JSON.parse(raw) };
+          }
         } catch {}
-        return { stageId: "battlefield", stocks: 2 };
+        return { stageId: "battlefield", stocks: 3, p1Char: "striker", cpuChar: "hayate" };
       })();
 
       function saveSettings() {
-        try {
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-        } catch {}
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {}
       }
 
       function createInitialBrain() {
         const observation = {};
         for (const s of LEARNABLE_SKILLS) observation[s.id] = 0;
         return {
-          matchCount: 1,
-          wins: 0,
-          losses: 0,
-          unlocked: ["weak"],
-          observation,
+          matchCount: 1, wins: 0, losses: 0, unlocked: ["weak"], observation,
           contextStats: {
             far: { projectile: 0, rush: 0, approach: 0, jump: 0 },
             mid: { projectile: 0, rush: 0, strong: 0, jump: 0, weak1: 0, guard: 0 },
             near: { weak1: 0, strong: 0, guard: 0, grab: 0, dodge: 0, antiAir: 0 },
-            air: { attack: 0, meteor: 0, rush: 0, dodge: 0 },
+            air: { attack: 0, bair: 0, meteor: 0, rush: 0, dodge: 0 },
             ledge: { normal: 0, jump: 0, attack: 0, roll: 0 }
           },
-          transitions: {},
-          totalSamples: 0
+          transitions: {}, totalSamples: 0
         };
       }
 
@@ -642,8 +1340,7 @@
           const parsed = JSON.parse(raw);
           const base = createInitialBrain();
           return {
-            ...base,
-            ...parsed,
+            ...base, ...parsed,
             observation: { ...base.observation, ...(parsed.observation || {}) },
             contextStats: {
               far: { ...base.contextStats.far, ...(parsed.contextStats?.far || {}) },
@@ -660,75 +1357,164 @@
       }
 
       function saveBrain() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(brain));
-        } catch {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(brain)); } catch {}
       }
 
       let brain = loadBrain();
 
-      // ===== 技定義 =====
+      // ===== 技定義 & キャラ別完全カスタマイズ =====
       const MOVE_DEFS = {
         weak1: {
           name: "弱1", damage: 4, baseKB: 120, kbGrowth: 140, angleDeg: -22,
           startup: 0.06, active: 0.08, recovery: 0.13,
           rangeX: 54, rangeY: 42, offsetX: 28, offsetY: -2,
-          hitstop: 0.04, shieldDamage: 6, chainTo: "weak2"
+          hitstop: 0.04, shieldDamage: 6, chainTo: "weak2", fxStyle: "arc"
         },
         weak2: {
           name: "弱2", damage: 5, baseKB: 145, kbGrowth: 165, angleDeg: -26,
           startup: 0.05, active: 0.08, recovery: 0.14,
           rangeX: 58, rangeY: 44, offsetX: 30, offsetY: -2,
-          hitstop: 0.045, shieldDamage: 8, chainTo: "weak3"
+          hitstop: 0.045, shieldDamage: 8, chainTo: "weak3", fxStyle: "arc"
         },
         weak3: {
           name: "弱3", damage: 8, baseKB: 255, kbGrowth: 310, angleDeg: -36,
           startup: 0.07, active: 0.09, recovery: 0.24,
           rangeX: 68, rangeY: 48, offsetX: 35, offsetY: -4,
-          hitstop: 0.075, shieldDamage: 12
+          hitstop: 0.075, shieldDamage: 12, fxStyle: "arc"
         },
         strong: {
           name: "強スマッシュ", damage: 17, baseKB: 325, kbGrowth: 550, angleDeg: -32,
           startup: 0.20, active: 0.11, recovery: 0.34,
           rangeX: 80, rangeY: 56, offsetX: 40, offsetY: -4,
-          hitstop: 0.12, shieldDamage: 28, isHeavy: true
+          hitstop: 0.12, shieldDamage: 28, isHeavy: true, fxStyle: "smash"
+        },
+        bair: {
+          name: "空中後ろ", damage: 14, baseKB: 295, kbGrowth: 485, angleDeg: -28,
+          startup: 0.08, active: 0.11, recovery: 0.23,
+          rangeX: 70, rangeY: 46, offsetX: -36, offsetY: -2,
+          hitstop: 0.10, shieldDamage: 18, isHeavy: true, isBackAttack: true, fxStyle: "backKick"
         },
         meteor: {
           name: "メテオスマッシュ", damage: 15, baseKB: 280, kbGrowth: 490, angleDeg: 82,
           startup: 0.15, active: 0.11, recovery: 0.28,
           rangeX: 60, rangeY: 54, offsetX: 16, offsetY: 24,
-          hitstop: 0.13, shieldDamage: 22, isMeteor: true, isHeavy: true
+          hitstop: 0.13, shieldDamage: 22, isMeteor: true, isHeavy: true, fxStyle: "meteor"
         },
         projectile: {
           name: "飛び道具", damage: 8, baseKB: 165, kbGrowth: 210, angleDeg: -24,
-          startup: 0.14, active: 0.05, recovery: 0.23,
+          startup: 0.14, active: 0.05, recovery: 0.22,
           hitstop: 0.04, shieldDamage: 12
         },
         antiAir: {
           name: "対空/復帰", damage: 12, baseKB: 270, kbGrowth: 410, angleDeg: -72,
           startup: 0.08, active: 0.22, recovery: 0.27,
           rangeX: 56, rangeY: 66, offsetX: 20, offsetY: -20,
-          hitstop: 0.085, shieldDamage: 16, isHeavy: true
+          hitstop: 0.085, shieldDamage: 16, isHeavy: true, fxStyle: "upper"
         },
         rush: {
-          name: "突進技", damage: 13, baseKB: 275, kbGrowth: 400, angleDeg: -28,
+          name: "突進/特殊技", damage: 13, baseKB: 275, kbGrowth: 400, angleDeg: -28,
           startup: 0.12, active: 0.22, recovery: 0.29,
           rangeX: 64, rangeY: 48, offsetX: 26, offsetY: 0,
-          hitstop: 0.09, shieldDamage: 15
+          hitstop: 0.09, shieldDamage: 15, fxStyle: "rush"
         },
         grab: {
           name: "投げ", damage: 11, baseKB: 295, kbGrowth: 365, angleDeg: -42,
           startup: 0.07, active: 0.08, recovery: 0.27,
           rangeX: 52, rangeY: 46, offsetX: 26, offsetY: 0,
-          hitstop: 0.09, isGrab: true
+          hitstop: 0.09, isGrab: true, fxStyle: "grab"
         },
         ledgeAttack: {
           name: "崖攻撃", damage: 9, baseKB: 215, kbGrowth: 250, angleDeg: -34,
           startup: 0.12, active: 0.12, recovery: 0.24,
           rangeX: 72, rangeY: 46, offsetX: 34, offsetY: -2,
-          hitstop: 0.07, shieldDamage: 14
+          hitstop: 0.07, shieldDamage: 14, fxStyle: "arc"
+        },
+        trapExplosion: {
+          name: "トラップ爆発", damage: 13, baseKB: 260, kbGrowth: 380, angleDeg: -82,
+          hitstop: 0.09, shieldDamage: 20, isHeavy: true
+        },
+        bombExplosion: {
+          name: "ボム爆発", damage: 15, baseKB: 290, kbGrowth: 440, angleDeg: -46,
+          hitstop: 0.10, shieldDamage: 24, isHeavy: true
+        },
+        quakeSplash: {
+          name: "地震衝撃", damage: 10, baseKB: 230, kbGrowth: 310, angleDeg: -75,
+          hitstop: 0.08, shieldDamage: 16, isHeavy: true
         }
       };
+
+      const DASH_RUSH_MODES = new Set(["dash", "armorTackle", "shieldBash", "thunderDash", "hammerDash", "dragonDive", "shadowRush"]);
+      const ARMOR_RUSH_MODES = new Set(["armorTackle", "shieldBash"]);
+
+      function getFighterMoveDef(f, moveKey) {
+        const base = MOVE_DEFS[moveKey];
+        if (!base) return null;
+        const cid = f.char.id;
+
+        if (cid === "gunner") {
+          if (moveKey === "weak1") return { ...base, name: "パルス射撃", rangeX: 115, rangeY: 26, offsetX: 62, damage: 5, chainTo: null, recovery: 0.18, fxStyle: "miniBeam", shootSfx: true };
+          if (moveKey === "strong") return { ...base, name: "極太レーザー砲", damage: 16, rangeX: 250, rangeY: 38, offsetX: 130, startup: 0.21, active: 0.14, fxStyle: "beam", shootSfx: true };
+          if (moveKey === "bair") return { ...base, name: "背面ジェット", damage: 13, rangeX: 96, offsetX: -48, fxStyle: "flame", selfPush: 180 };
+          if (moveKey === "meteor") return { ...base, name: "真下ビーム砲", rangeX: 46, rangeY: 96, offsetX: 6, offsetY: 50, fxStyle: "beamDown", shootSfx: true };
+          if (moveKey === "projectile") return { ...base, name: "連射レーザー", damage: 7, baseKB: 135, kbGrowth: 180, startup: 0.08, recovery: 0.15 };
+          if (moveKey === "rush") return { ...base, name: "反動チャージ砲", damage: 14, baseKB: 285, kbGrowth: 420, startup: 0.10, active: 0.06, recovery: 0.26, isHeavy: true };
+        } else if (cid === "trapper") {
+          if (moveKey === "weak1" || moveKey === "weak2" || moveKey === "weak3") return { ...base, fxStyle: "claw" };
+          if (moveKey === "strong") return { ...base, name: "起爆ハンマー", damage: 16, rangeX: 90, rangeY: 60, offsetX: 44, detonateMines: true, fxStyle: "smash" };
+          if (moveKey === "bair") return { ...base, name: "長い尻尾ムチ", rangeX: 115, rangeY: 42, offsetX: -58, damage: 13, fxStyle: "whip" };
+          if (moveKey === "projectile") return { ...base, name: "びっくり地雷", startup: 0.10, recovery: 0.17 };
+          if (moveKey === "rush") return { ...base, name: "時限ボム投げ", startup: 0.12, recovery: 0.22 };
+        } else if (cid === "titan") {
+          if (moveKey === "weak1") return { ...base, name: "巨漢ナックル1", damage: 8, rangeX: 76, rangeY: 58, offsetX: 40, baseKB: 160, kbGrowth: 180, startup: 0.09, chainTo: "weak2" };
+          if (moveKey === "weak2") return { ...base, name: "巨漢ナックル2", damage: 12, rangeX: 84, rangeY: 62, offsetX: 44, baseKB: 280, kbGrowth: 370, startup: 0.10, chainTo: null };
+          if (moveKey === "strong") return { ...base, name: "両側大地震", damage: 24, baseKB: 380, kbGrowth: 660, startup: 0.26, active: 0.14, rangeX: 164, rangeY: 56, offsetX: 0, offsetY: 14, shieldDamage: 38, fxStyle: "quake" };
+          if (moveKey === "bair") return { ...base, name: "背面プレス", damage: 19, baseKB: 340, kbGrowth: 540, rangeX: 78, rangeY: 72, offsetX: -28, fxStyle: "quake" };
+          if (moveKey === "meteor") return { ...base, name: "隕石ヒップ", damage: 20, baseKB: 320, kbGrowth: 580, rangeX: 82, rangeY: 64, offsetX: 0, offsetY: 28, quakeOnLand: true };
+          if (moveKey === "rush") return { ...base, name: "アーマー突進", damage: 17, baseKB: 320, kbGrowth: 480, rangeX: 86, rangeY: 68 };
+        } else if (cid === "hayate") {
+          if (moveKey === "weak1") return { ...base, startup: 0.035, recovery: 0.08, fxStyle: "slash" };
+          if (moveKey === "weak2" || moveKey === "weak3") return { ...base, startup: 0.04, recovery: 0.12, fxStyle: "slash" };
+          if (moveKey === "strong") return { ...base, name: "踏み込み居合", damage: 15, rangeX: 112, rangeY: 48, offsetX: 52, startup: 0.14, active: 0.09, recovery: 0.24, dashStep: 420, fxStyle: "slash" };
+          if (moveKey === "bair") return { ...base, startup: 0.05, rangeX: 82, offsetX: -40, fxStyle: "slash" };
+          if (moveKey === "rush") return { ...base, name: "瞬歩ワープ斬", damage: 13, baseKB: 265, kbGrowth: 390, startup: 0.10, active: 0.12, recovery: 0.20, rangeX: 86, offsetX: 34, fxStyle: "slash" };
+        } else if (cid === "yukina") {
+          if (moveKey === "weak1" || moveKey === "weak2" || moveKey === "weak3") return { ...base, chill: 0.6, fxStyle: "ice" };
+          if (moveKey === "strong") return { ...base, name: "巨大氷柱召喚", damage: 16, baseKB: 270, kbGrowth: 470, angleDeg: -72, rangeX: 64, rangeY: 125, offsetX: 58, offsetY: -22, startup: 0.19, chill: 1.8, fxStyle: "icePillar" };
+          if (moveKey === "bair") return { ...base, name: "フロスト波", rangeX: 86, offsetX: -40, chill: 1.4, fxStyle: "ice" };
+          if (moveKey === "projectile") return { ...base, name: "凍結クリスタル", damage: 9, chill: 1.6, startup: 0.13 };
+          if (moveKey === "rush") return { ...base, name: "吹雪ブリザード", damage: 11, baseKB: 320, kbGrowth: 370, startup: 0.10, active: 0.18, recovery: 0.24, rangeX: 126, rangeY: 74, offsetX: 48, chill: 2.0, fxStyle: "blizzard" };
+        } else if (cid === "volt") {
+          if (moveKey === "weak1" || moveKey === "weak2" || moveKey === "weak3") return { ...base, startup: 0.04, fxStyle: "thunder" };
+          if (moveKey === "strong") return { ...base, name: "上空落雷", damage: 17, baseKB: 295, kbGrowth: 510, angleDeg: -65, rangeX: 58, rangeY: 170, offsetX: 66, offsetY: -45, startup: 0.17, active: 0.14, fxStyle: "thunderBolt" };
+          if (moveKey === "bair") return { ...base, startup: 0.06, fxStyle: "thunder" };
+          if (moveKey === "rush") return { ...base, name: "爆速雷突進", damage: 12, startup: 0.07, active: 0.18, recovery: 0.25, fxStyle: "thunder" };
+        } else if (cid === "alice") {
+          if (moveKey === "weak1") return { ...base, name: "騎士剣1", rangeX: 78, offsetX: 40, damage: 6, fxStyle: "slash" };
+          if (moveKey === "weak2") return { ...base, name: "騎士剣2", rangeX: 86, offsetX: 44, damage: 9, chainTo: null, baseKB: 210, kbGrowth: 260, fxStyle: "slash" };
+          if (moveKey === "strong") return { ...base, name: "聖剣エクスカリバー", damage: 19, rangeX: 116, rangeY: 82, offsetX: 54, offsetY: -10, startup: 0.21, fxStyle: "slash" };
+          if (moveKey === "bair") return { ...base, name: "盾バックアタック", rangeX: 68, offsetX: -34, shieldDamage: 28, fxStyle: "smash" };
+          if (moveKey === "rush") return { ...base, name: "無敵盾バッシュ", damage: 14, baseKB: 295, kbGrowth: 420, shieldDamage: 28 };
+        } else if (cid === "mogu") {
+          if (moveKey === "strong") return { ...base, name: "ダイナマイト大爆発", damage: 20, baseKB: 340, kbGrowth: 560, rangeX: 136, rangeY: 110, offsetX: 36, startup: 0.22, fxStyle: "explosion" };
+          if (moveKey === "bair") return { ...base, name: "背面爆風噴射", rangeX: 88, offsetX: -44, selfPush: 160, fxStyle: "explosion" };
+          if (moveKey === "meteor") return { ...base, name: "回転ドリル降下", damage: 16, rangeX: 54, rangeY: 66, offsetX: 8, offsetY: 28, fxStyle: "drill" };
+          if (moveKey === "rush") return { ...base, name: "ロケットハンマー", damage: 17, baseKB: 310, kbGrowth: 470, rangeX: 84, isHeavy: true, fxStyle: "smash" };
+        } else if (cid === "draco") {
+          if (moveKey === "weak1" || moveKey === "weak2" || moveKey === "weak3") return { ...base, rangeX: 66, fxStyle: "claw" };
+          if (moveKey === "strong") return { ...base, name: "灼熱ファイアブレス", damage: 18, rangeX: 138, rangeY: 64, offsetX: 68, startup: 0.19, active: 0.18, fxStyle: "flame" };
+          if (moveKey === "bair") return { ...base, name: "炎の尻尾振り", rangeX: 96, offsetX: -48, damage: 16, fxStyle: "flame" };
+        } else if (cid === "luna") {
+          if (moveKey === "weak1") return { ...base, name: "周囲スターダスト", damage: 6, rangeX: 96, rangeY: 72, offsetX: 0, offsetY: 0, chainTo: null, baseKB: 175, kbGrowth: 190, fxStyle: "star" };
+          if (moveKey === "strong") return { ...base, name: "ブラックホール爆発", damage: 17, rangeX: 116, rangeY: 116, offsetX: 58, offsetY: -6, startup: 0.20, fxStyle: "gravity" };
+          if (moveKey === "bair") return { ...base, name: "背面流れ星弾", damage: 12, startup: 0.08, recovery: 0.20, isBackShot: true };
+        } else if (cid === "crow") {
+          if (moveKey === "weak1" || moveKey === "weak2" || moveKey === "weak3") return { ...base, lifesteal: 2.0, fxStyle: "claw" };
+          if (moveKey === "strong") return { ...base, name: "闇の大鎌", damage: 17, rangeX: 112, rangeY: 76, offsetX: 52, startup: 0.19, lifesteal: 4.5, fxStyle: "slash" };
+          if (moveKey === "bair") return { ...base, name: "闇翼斬り", rangeX: 88, offsetX: -44, lifesteal: 3.0, fxStyle: "slash" };
+          if (moveKey === "rush") return { ...base, name: "影すり抜け突進", lifesteal: 3.5, passThroughEnemy: true, fxStyle: "slash" };
+        }
+        return base;
+      }
 
       // ===== 入力管理 =====
       const keysDown = new Set();
@@ -737,7 +1523,7 @@
 
       const GAME_KEYS = new Set([
         "KeyA", "KeyD", "KeyW", "KeyS",
-        "KeyJ", "KeyK", "KeyU", "KeyI", "KeyO", "KeyH",
+        "KeyJ", "KeyK", "KeyL", "KeyU", "KeyI", "KeyO", "KeyH",
         "ShiftLeft", "ShiftRight",
         "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"
       ]);
@@ -761,8 +1547,9 @@
         keysJustPressed.clear();
       });
 
-      // ===== エフェクト & 演出管理 =====
+      // ===== エフェクト & オブジェクト =====
       let projectiles = [];
+      let traps = [];
       let particles = [];
       let floatingTexts = [];
       let koBeams = [];
@@ -803,25 +1590,17 @@
         const cy = Math.max(25, Math.min(H - 25, y));
         const angleToCenter = Math.atan2(H / 2 - cy, W / 2 - cx);
 
-        koBeams.push({
-          x: cx,
-          y: cy,
-          angle: angleToCenter,
-          color,
-          life: 0.65,
-          maxLife: 0.65
-        });
-
+        koBeams.push({ x: cx, y: cy, angle: angleToCenter, color, life: 0.65, maxLife: 0.65 });
         spawnParticles(cx, cy, color, 48, 520, 7);
         spawnParticles(cx, cy, "#ffffff", 26, 380, 5);
         floatingTexts.push({
           x: Math.max(80, Math.min(W - 80, cx)),
           y: Math.max(70, Math.min(H - 70, cy)),
-          text: "GAME SET / K.O.!",
+          text: "K.O.!",
           color: "#facc15",
           life: 1.05,
           vy: -40,
-          scale: 1.45
+          scale: 1.5
         });
       }
 
@@ -830,22 +1609,32 @@
       }
 
       // ===== ファイター生成 =====
-      function createFighter(isCpu) {
+      function resolveCharId(chosen) {
+        if (chosen === "random" || !CHAR_DEFS[chosen]) {
+          return CHAR_LIST[Math.floor(Math.random() * CHAR_LIST.length)].id;
+        }
+        return chosen;
+      }
+
+      function createFighter(isCpu, charId, useAlt = false) {
+        const c = CHAR_DEFS[charId] || CHAR_DEFS.striker;
         return {
           isCpu,
-          color: isCpu ? "#fb7185" : "#38bdf8",
-          accent: isCpu ? "#fda4af" : "#7dd3fc",
+          char: c,
+          useAlt,
+          color: useAlt ? c.altColor : c.color,
+          accent: useAlt ? c.altAccent : c.accent,
           x: isCpu ? 660 : 340,
           y: 340,
           vx: 0,
           vy: 0,
-          w: 34,
-          h: 54,
+          w: c.w,
+          h: c.h,
           facing: isCpu ? -1 : 1,
           grounded: false,
           onPassThrough: false,
           dropThroughTimer: 0,
-          jumpsLeft: 2,
+          jumpsLeft: c.maxJumps,
           upSpecialAvailable: true,
           damage: 0,
           stocks: settings.stocks,
@@ -853,14 +1642,17 @@
           respawnTimer: 0,
           hitstunTimer: 0,
           tumbleAngle: 0,
+          chillTimer: 0,
           shieldHp: 100,
           shieldBrokenTimer: 0,
           shielding: false,
           dodgeTimer: 0,
           dodgeCooldown: 0,
           projCooldown: 0,
+          rushCooldown: 0,
+          superArmor: false,
           attack: null,
-          ledgeState: null, // { side: "left"|"right", timer: 0 }
+          ledgeState: null,
           ledgeCooldown: 0,
           flashTimer: 0,
           bubbleText: "",
@@ -873,9 +1665,11 @@
       }
 
       // ===== 試合状態 =====
-      let matchState = "intro"; // "intro" | "playing" | "roundOver"
-      let p1 = createFighter(false);
-      let p2 = createFighter(true);
+      let matchState = "intro";
+      let activeP1CharId = resolveCharId(settings.p1Char);
+      let activeCpuCharId = resolveCharId(settings.cpuChar);
+      let p1 = createFighter(false, activeP1CharId, false);
+      let p2 = createFighter(true, activeCpuCharId, activeP1CharId === activeCpuCharId);
       let matchTimer = 0;
 
       let sessionActionCounts = {};
@@ -908,7 +1702,6 @@
         predictTimer: 0
       };
 
-      // 5戦前後で手強くなる成長カーブ（Match 5でフェアな人読み強敵到達）
       function getCpuCapabilities() {
         const m = brain.matchCount;
         let thinkInterval = 0.46;
@@ -929,20 +1722,11 @@
       // ===== プレイヤー行動記録 & リアルタイム技覚醒 =====
       function recordPlayerAction(actionName) {
         if (matchState !== "playing") return;
-
         sessionActionCounts[actionName] = (sessionActionCounts[actionName] || 0) + 1;
 
-        // 1. 技コピーの観測ゲージ増加＆試合中リアルタイム覚醒
         const mapToSkill = {
-          guard: "guard",
-          jump2: "jump2",
-          projectile: "projectile",
-          strong: "strong",
-          meteor: "meteor",
-          antiAir: "antiAir",
-          rush: "rush",
-          dodge: "dodge",
-          grab: "grab"
+          guard: "guard", jump2: "jump2", projectile: "projectile", strong: "strong",
+          bair: "bair", meteor: "meteor", antiAir: "antiAir", rush: "rush", dodge: "dodge", grab: "grab"
         };
         const skillId = mapToSkill[actionName];
         if (skillId && !brain.unlocked.includes(skillId)) {
@@ -950,7 +1734,6 @@
           const inc = skillId === "jump2" ? 0.5 : 1;
           brain.observation[skillId] = (brain.observation[skillId] || 0) + inc;
 
-          // 同じ技をこの試合中にたくさん使われたら、試合中でも即覚醒！
           if (skillDef && (sessionActionCounts[actionName] || 0) >= skillDef.realtimeThreshold) {
             brain.unlocked.push(skillId);
             saveBrain();
@@ -964,7 +1747,6 @@
           }
         }
 
-        // 2. 状況別の行動傾向を記録
         const dx = Math.abs(p1.x - p2.x);
         const dy = p1.y - p2.y;
         let context = "mid";
@@ -983,14 +1765,14 @@
         } else if (context === "near") {
           if (bucket[actionName] !== undefined) bucket[actionName]++;
         } else if (context === "air") {
-          if (actionName === "meteor") bucket.meteor++;
+          if (actionName === "bair") bucket.bair++;
+          else if (actionName === "meteor") bucket.meteor++;
           else if (actionName === "weak1" || actionName === "strong") bucket.attack++;
           else if (actionName === "rush") bucket.rush++;
           else if (actionName === "dodge") bucket.dodge++;
         }
         brain.totalSamples++;
 
-        // 3. 2手コンボの遷移記録
         const now = matchTimer;
         if (lastPlayerAction && now - lastPlayerActionTime < 2.2 && actionName !== "approach") {
           if (!brain.transitions[lastPlayerAction]) brain.transitions[lastPlayerAction] = {};
@@ -1025,15 +1807,10 @@
       function getPredictedFollowUp(prevAction) {
         const row = brain.transitions[prevAction];
         if (!row) return null;
-        let total = 0;
-        let best = null;
-        let bestCount = 0;
+        let total = 0, best = null, bestCount = 0;
         for (const [k, v] of Object.entries(row)) {
           total += v;
-          if (v > bestCount) {
-            bestCount = v;
-            best = k;
-          }
+          if (v > bestCount) { bestCount = v; best = k; }
         }
         if (total < 2 || !best) return null;
         return { next: best, prob: bestCount / total, count: bestCount };
@@ -1059,27 +1836,17 @@
         const caps = getCpuCapabilities();
         const unlocked = caps.unlocked;
 
-        // CPUが崖に掴まっているときの行動選択
         if (p2.ledgeState) {
           cpuRuntime.ledgeDecisionTimer -= dt;
           if (cpuRuntime.ledgeDecisionTimer <= 0) {
             const side = p2.ledgeState.side;
             const inDir = side === "left" ? 1 : -1;
             const r = Math.random();
-            if (brain.matchCount <= 2) {
-              // 序盤は素直な通常登りのみ
-              cpuRuntime.intentMove = inDir;
-            } else if (r < 0.28) {
-              cpuRuntime.wantAction = "ledgeAttack";
-            } else if (r < 0.56) {
-              cpuRuntime.intentMove = inDir;
-              cpuRuntime.wantAction = "ledgeRoll";
-            } else if (r < 0.80) {
-              cpuRuntime.wantJump = true;
-              cpuRuntime.intentMove = inDir;
-            } else {
-              cpuRuntime.intentMove = inDir;
-            }
+            if (brain.matchCount <= 2) cpuRuntime.intentMove = inDir;
+            else if (r < 0.28) cpuRuntime.wantAction = "ledgeAttack";
+            else if (r < 0.56) { cpuRuntime.intentMove = inDir; cpuRuntime.wantAction = "ledgeRoll"; }
+            else if (r < 0.80) { cpuRuntime.wantJump = true; cpuRuntime.intentMove = inDir; }
+            else cpuRuntime.intentMove = inDir;
           }
           return;
         }
@@ -1093,7 +1860,6 @@
           if (cpuRuntime.guardHoldTimer <= 0) cpuRuntime.wantGuard = false;
         }
 
-        // === 場外復帰ロジック ===
         const offStageLeft = p2.x < mainPlat.x + 8;
         const offStageRight = p2.x > mainPlat.x + mainPlat.w - 8;
 
@@ -1103,11 +1869,9 @@
           cpuRuntime.wantGuard = false;
 
           if (p2.vy > 75 && p2.y > mainPlat.y - 25) {
-            if (unlocked.has("jump2") && p2.jumpsLeft > 0) {
-              cpuRuntime.wantJump = true;
-            } else if (!unlocked.has("jump2") && p2.jumpsLeft > 1) {
-              cpuRuntime.wantJump = true;
-            } else if (unlocked.has("antiAir") && p2.upSpecialAvailable && p2.y > mainPlat.y - 5) {
+            if (unlocked.has("jump2") && p2.jumpsLeft > 0) cpuRuntime.wantJump = true;
+            else if (!unlocked.has("jump2") && p2.jumpsLeft > (p2.char.maxJumps - 1)) cpuRuntime.wantJump = true;
+            else if (unlocked.has("antiAir") && p2.upSpecialAvailable && p2.y > mainPlat.y - 5) {
               cpuRuntime.wantAction = "antiAir";
               setCpuBubble("復帰！", 0.9);
             }
@@ -1123,12 +1887,12 @@
         const absDx = Math.abs(dx);
         const dy = p1.y - p2.y;
         const dirToP1 = dx >= 0 ? 1 : -1;
+        const isP1Behind = dirToP1 !== p2.facing;
 
         cpuRuntime.wantJump = false;
         cpuRuntime.wantDrop = false;
         cpuRuntime.wantAction = null;
 
-        // 1戦目（Lv.1）の超弱い状態
         if (brain.matchCount === 1 && unlocked.size <= 1) {
           cpuRuntime.intentMove = Math.random() < 0.45 ? 0 : (absDx > 70 ? dirToP1 : 0);
           if (absDx < 75 && Math.random() < 0.30) cpuRuntime.wantAction = "weak1";
@@ -1136,7 +1900,13 @@
           return;
         }
 
-        // === 崖狩り・復帰阻止（1Pが崖掴まり中または場外） ===
+        const nearbyEnemyTrap = traps.find(t => t.owner === p1 && Math.abs(t.x - p2.x) < 62 && Math.abs(t.y - p2.y) < 42);
+        if (nearbyEnemyTrap && caps.adaptStrength >= 0.25 && p2.grounded && p2.jumpsLeft > 0 && Math.random() < 0.72) {
+          cpuRuntime.wantJump = true;
+          cpuRuntime.intentMove = dirToP1;
+          return;
+        }
+
         if (p1.ledgeState && caps.adaptStrength >= 0.25) {
           const ledgeX = p1.ledgeState.side === "left" ? mainPlat.x + 30 : mainPlat.x + mainPlat.w - 30;
           const distToLedge = ledgeX - p2.x;
@@ -1144,7 +1914,6 @@
           const ledgeRollBias = getContextBias("ledge", "roll");
 
           if (ledgeRollBias > 0.34) {
-            // 回避上がりの着地先で待機してスマッシュ
             const rollTarget = p1.ledgeState.side === "left" ? mainPlat.x + 115 : mainPlat.x + mainPlat.w - 115;
             cpuRuntime.intentMove = Math.abs(rollTarget - p2.x) > 16 ? Math.sign(rollTarget - p2.x) : 0;
             if (Math.abs(rollTarget - p2.x) < 35 && unlocked.has("strong") && Math.random() < 0.55) {
@@ -1153,9 +1922,8 @@
             }
             return;
           }
-          if (Math.abs(distToLedge) > 30) {
-            cpuRuntime.intentMove = Math.sign(distToLedge);
-          } else if (ledgeAttackBias > 0.34 && unlocked.has("guard")) {
+          if (Math.abs(distToLedge) > 30) cpuRuntime.intentMove = Math.sign(distToLedge);
+          else if (ledgeAttackBias > 0.34 && unlocked.has("guard")) {
             cpuRuntime.wantGuard = true;
             cpuRuntime.guardHoldTimer = 0.35;
             setCpuBubble("崖攻撃を待つ！", 1.0);
@@ -1165,7 +1933,14 @@
           return;
         }
 
-        // 1Pが場外に飛ばされていてCPUがメテオ習得済みなら、たまに空下メテオを狙う
+        if (!p2.grounded && isP1Behind && absDx < 96 && Math.abs(dy) < 55 && unlocked.has("bair")) {
+          if (Math.random() < 0.65) {
+            cpuRuntime.wantAction = "bair";
+            setCpuBubble("空後！", 0.9);
+            return;
+          }
+        }
+
         const p1OffStage = p1.x < mainPlat.x - 10 || p1.x > mainPlat.x + mainPlat.w + 10;
         if (p1OffStage && unlocked.has("meteor") && caps.adaptStrength >= 0.5 && p1.y > mainPlat.y - 80 && p1.y < mainPlat.y + 80) {
           if (absDx < 95 && !p2.grounded && p2.y < p1.y - 10) {
@@ -1175,9 +1950,8 @@
           }
         }
 
-        // 飛び道具接近の緊急対応
         const incomingProj = projectiles.find(
-          pr => pr.owner === p1 && Math.abs(pr.x - p2.x) < 135 && Math.abs(pr.y - p2.y) < 50 && Math.sign(pr.vx) === Math.sign(p2.x - pr.x)
+          pr => pr.owner === p1 && Math.abs(pr.x - p2.x) < 145 && Math.abs(pr.y - p2.y) < 50 && Math.sign(pr.vx) === Math.sign(p2.x - pr.x)
         );
         if (incomingProj && caps.adaptStrength > 0.15) {
           const r = Math.random();
@@ -1197,14 +1971,13 @@
           }
         }
 
-        // 2手先読み対策
         if (cpuRuntime.predictedNext && absDx < 185) {
           const pred = cpuRuntime.predictedNext;
-          if ((pred === "weak1" || pred === "strong" || pred === "rush") && unlocked.has("guard")) {
+          if ((pred === "weak1" || pred === "strong" || pred === "rush" || pred === "bair") && unlocked.has("guard")) {
             cpuRuntime.wantGuard = true;
             cpuRuntime.guardHoldTimer = 0.30;
-            setCpuBubble(`次の${MOVE_DEFS[pred]?.name || pred}を読んだ！`, 1.2);
-            pushCpuLog(`パターン先読み → ${MOVE_DEFS[pred]?.name || pred} にガード待機`);
+            setCpuBubble(`次の${labelAction(pred)}を読んだ！`, 1.2);
+            pushCpuLog(`パターン先読み → ${labelAction(pred)} にガード待機`);
             cpuRuntime.predictedNext = null;
             return;
           }
@@ -1217,8 +1990,7 @@
           }
         }
 
-        // プレイヤーの攻撃中に対応
-        const p1Attacking = p1.attack !== null && absDx < 105 && Math.abs(dy) < 62;
+        const p1Attacking = p1.attack !== null && absDx < 115 && Math.abs(dy) < 64;
         if (p1Attacking && p1.attack.type !== "projectile") {
           const nearAtkBias = getContextBias("near", "weak1") + getContextBias("near", "strong");
           const guardProb = Math.min(0.76, 0.26 + caps.adaptStrength * 0.32 + nearAtkBias * 0.22);
@@ -1234,7 +2006,6 @@
           }
         }
 
-        // プレイヤーがガード中なら投げ
         if (p1.shielding && absDx < 85 && unlocked.has("grab")) {
           const grabBias = getContextBias("near", "guard");
           if (Math.random() < 0.55 + grabBias * 0.35) {
@@ -1245,9 +2016,8 @@
           }
         }
 
-        // プレイヤーが上空にいる場合
         if (dy < -55 && absDx < 95) {
-          const airBias = getContextBias("air", "attack") + getContextBias("air", "meteor");
+          const airBias = getContextBias("air", "attack") + getContextBias("air", "meteor") + getContextBias("air", "bair");
           if (unlocked.has("antiAir") && Math.random() < 0.42 + airBias * 0.38) {
             cpuRuntime.intentMove = dirToP1;
             cpuRuntime.wantAction = "antiAir";
@@ -1261,100 +2031,195 @@
           }
         }
 
-        // メテオ（自分が上空・相手が真下付近）
-        if (!p2.grounded && dy > 22 && dy < 85 && absDx < 65 && unlocked.has("meteor") && Math.random() < 0.52) {
+        if (!p2.grounded && dy > 22 && dy < 85 && absDx < 65 && unlocked.has("meteor") && Math.random() < 0.50) {
           cpuRuntime.wantAction = "meteor";
           return;
         }
 
-        // 高台から降りる
         if (dy > 70 && p2.onPassThrough && Math.random() < 0.6) {
           cpuRuntime.wantDrop = true;
           cpuRuntime.intentMove = dirToP1;
           return;
         }
 
-        // 距離別の通常立ち回り＋学習バイアス
-        if (absDx > 250) {
-          const farProjBias = getContextBias("far", "projectile");
-          cpuRuntime.intentMove = dirToP1;
+        const cid = p2.char.id;
+        const isRangedChar = cid === "gunner" || cid === "yukina" || cid === "luna";
+        const isTrapChar = cid === "trapper" || cid === "mogu";
+        const myTraps = traps.filter(t => t.owner === p2).length;
 
-          if (farProjBias > 0.34 && caps.adaptStrength > 0.25) {
-            if (unlocked.has("rush") && Math.random() < 0.35) {
+        if (isTrapChar && unlocked.has("projectile") && p2.projCooldown <= 0 && myTraps < 2 && p2.grounded && absDx > 95 && Math.random() < 0.48) {
+          cpuRuntime.wantAction = "projectile";
+          return;
+        }
+
+        if (cid === "gunner" && unlocked.has("rush") && p2.rushCooldown <= 0 && absDx < 125 && Math.random() < 0.45 * caps.aggression) {
+          cpuRuntime.intentMove = dirToP1;
+          cpuRuntime.wantAction = "rush";
+          return;
+        }
+
+        if (absDx > 240) {
+          const farProjBias = getContextBias("far", "projectile");
+          cpuRuntime.intentMove = (isRangedChar && absDx < 360) ? 0 : dirToP1;
+
+          if (farProjBias > 0.34 && caps.adaptStrength > 0.25 && !isRangedChar) {
+            if (unlocked.has("rush") && p2.rushCooldown <= 0 && Math.random() < 0.35) {
               cpuRuntime.wantAction = "rush";
               setCpuBubble("弾を突進で潰す！", 1.0);
               return;
             }
-            if (Math.random() < 0.42) {
-              cpuRuntime.wantJump = true;
-              return;
-            }
+            if (Math.random() < 0.42) { cpuRuntime.wantJump = true; return; }
           }
 
-          if (unlocked.has("projectile") && p2.projCooldown <= 0 && Math.random() < 0.38 * caps.aggression) {
+          const projChance = isRangedChar ? 0.68 : 0.40;
+          if (unlocked.has("projectile") && p2.projCooldown <= 0 && Math.random() < projChance * caps.aggression) {
             cpuRuntime.wantAction = "projectile";
-          } else if (unlocked.has("rush") && Math.random() < 0.24 * caps.aggression) {
+          } else if (unlocked.has("rush") && p2.rushCooldown <= 0 && Math.random() < 0.28 * caps.aggression) {
             cpuRuntime.wantAction = "rush";
           }
-        } else if (absDx > 85) {
-          cpuRuntime.intentMove = dirToP1;
+        } else if (absDx > 90) {
+          cpuRuntime.intentMove = (isRangedChar && Math.random() < 0.42) ? -dirToP1 : dirToP1;
           if (dy < -40 && p2.grounded && Math.random() < 0.45) cpuRuntime.wantJump = true;
           const r = Math.random();
-          if (unlocked.has("rush") && r < 0.28 * caps.aggression) cpuRuntime.wantAction = "rush";
-          else if (unlocked.has("projectile") && p2.projCooldown <= 0 && r < 0.48 * caps.aggression) cpuRuntime.wantAction = "projectile";
-          else if (unlocked.has("strong") && absDx < 115 && r < 0.65 * caps.aggression) cpuRuntime.wantAction = "strong";
+          if (cid === "gunner" && unlocked.has("strong") && absDx < 220 && r < 0.42 * caps.aggression) cpuRuntime.wantAction = "strong";
+          else if (unlocked.has("rush") && p2.rushCooldown <= 0 && r < 0.34 * caps.aggression) cpuRuntime.wantAction = "rush";
+          else if (unlocked.has("projectile") && p2.projCooldown <= 0 && r < (isRangedChar ? 0.68 : 0.48) * caps.aggression) cpuRuntime.wantAction = "projectile";
+          else if (unlocked.has("strong") && absDx < 130 && r < 0.72 * caps.aggression) cpuRuntime.wantAction = "strong";
         } else {
           cpuRuntime.intentMove = absDx > 44 ? dirToP1 : 0;
           const nearGuardBias = getContextBias("near", "guard");
           const r = Math.random();
 
-          if (p1.damage >= 80 && unlocked.has("strong") && r < 0.42) {
+          if (p1.damage >= 75 && unlocked.has("strong") && r < 0.44) {
             cpuRuntime.wantAction = "strong";
             return;
           }
 
           if (unlocked.has("grab") && (nearGuardBias > 0.25 || p1.shielding) && r < 0.34 + nearGuardBias * 0.3) {
             cpuRuntime.wantAction = "grab";
-          } else if (r < 0.48 * caps.aggression) {
+          } else if (r < 0.46 * caps.aggression) {
             cpuRuntime.wantAction = "weak1";
-          } else if (unlocked.has("strong") && r < 0.68 * caps.aggression) {
+          } else if (unlocked.has("strong") && r < ((cid === "titan" || cid === "alice" || cid === "mogu") ? 0.80 : 0.68) * caps.aggression) {
             cpuRuntime.wantAction = "strong";
-          } else if (unlocked.has("antiAir") && r < 0.80 * caps.aggression) {
+          } else if (unlocked.has("antiAir") && r < 0.82 * caps.aggression) {
             cpuRuntime.wantAction = "antiAir";
-          } else if (unlocked.has("dodge") && r < 0.90) {
+          } else if (unlocked.has("dodge") && r < 0.92) {
             cpuRuntime.intentMove = -dirToP1;
             cpuRuntime.wantAction = "dodge";
           }
         }
       }
 
-      // ===== 攻撃・行動処理 =====
+      // ===== 攻撃・特殊技の発動 =====
       function startAttack(fighter, moveKey) {
-        const def = MOVE_DEFS[moveKey];
+        const def = getFighterMoveDef(fighter, moveKey);
         if (!def) return;
         fighter.shielding = false;
+        fighter.superArmor = (moveKey === "rush" && ARMOR_RUSH_MODES.has(fighter.char.rushMode));
         fighter.attack = {
           id: attackIdCounter++,
           type: moveKey,
+          def,
           timer: 0,
           hitTargets: new Set(),
           bufferedNext: null,
-          spawnedProj: false
+          spawnedProj: false,
+          triggeredActiveFx: false
         };
 
         if (moveKey === "antiAir") {
-          fighter.vy = -495;
-          fighter.vx = fighter.facing * 150;
+          const cid = fighter.char.id;
+          const boost = cid === "gunner" || cid === "draco" || cid === "luna" || cid === "hayate" ? -550 : cid === "titan" ? -460 : -495;
+          fighter.vy = boost;
+          fighter.vx = fighter.facing * (cid === "gunner" ? 185 : 155);
           fighter.grounded = false;
         } else if (moveKey === "rush") {
-          fighter.vx = fighter.facing * 525;
-          fighter.vy = Math.min(fighter.vy, -35);
+          const rm = fighter.char.rushMode;
+          if (DASH_RUSH_MODES.has(rm)) {
+            const spd = rm === "thunderDash" ? 640 : rm === "armorTackle" ? 460 : rm === "dragonDive" ? 560 : 510;
+            fighter.vx = fighter.facing * spd;
+            fighter.vy = rm === "dragonDive" ? 140 : Math.min(fighter.vy, -35);
+            if (rm !== "dash") fighter.rushCooldown = 0.65;
+          } else if (rm === "warpSlash" || rm === "meteorWarp") {
+            fighter.invulnTimer = Math.max(fighter.invulnTimer, 0.22);
+            fighter.rushCooldown = 0.72;
+          } else {
+            fighter.rushCooldown = 0.75;
+          }
         } else if (moveKey === "projectile") {
-          fighter.projCooldown = 0.55;
+          fighter.projCooldown = fighter.char.projCooldown;
         }
       }
 
-      function performLedgeAction(f, choice, moveDir) {
+      function spawnCharacterProjectileOrTrap(f, atk) {
+        const def = atk.def;
+        const mode = f.char.projMode;
+        const px = f.x + f.facing * (f.w * 0.6 + 8);
+        const py = f.y - 4;
+
+        if (mode === "trap") {
+          const myMines = traps.filter(t => t.owner === f && t.kind === "mine");
+          if (myMines.length >= 3) traps.splice(traps.indexOf(myMines[0]), 1);
+          traps.push({
+            owner: f, kind: "mine", x: f.x + f.facing * 24, y: f.y + f.h / 2 - 6,
+            vx: f.facing * 70, vy: -90, r: 14, armTimer: 0.25, life: 11.0,
+            color: f.color, def: MOVE_DEFS.trapExplosion
+          });
+          SFX.trapSet();
+          addFloatText(f.x, f.y - 34, "TRAP SET!", f.accent, 0.85);
+        } else if (mode === "bounceBomb") {
+          const myBombs = traps.filter(t => t.owner === f);
+          if (myBombs.length >= 3) traps.splice(traps.indexOf(myBombs[0]), 1);
+          traps.push({
+            owner: f, kind: "bomb", bounce: true, x: px, y: py - 6,
+            vx: f.facing * 320, vy: -250, r: 13, armTimer: 0.15, life: 2.1,
+            color: f.color, def: MOVE_DEFS.bombExplosion
+          });
+          SFX.shootByChar(f.char);
+        } else if (mode === "shuriken") {
+          for (const vyVal of [-155, 0, 155]) {
+            projectiles.push({
+              owner: f, x: px, y: py, vx: f.facing * 690, vy: vyVal,
+              r: 7, life: 0.72, color: f.color, kind: "shuriken", hitTargets: new Set(),
+              def: { ...def, damage: 4, baseKB: 105, kbGrowth: 120 }
+            });
+          }
+          SFX.shootByChar(f.char);
+        } else if (mode === "gravity") {
+          projectiles.push({
+            owner: f, x: px, y: py, vx: f.facing * 205, vy: 0,
+            r: 23, life: 2.5, color: f.color, kind: "gravity", hitTargets: new Set(),
+            def: { ...def, damage: 11, baseKB: 210, kbGrowth: 290, shieldDamage: 20 }
+          });
+          SFX.shootByChar(f.char);
+        } else if (mode === "bat") {
+          projectiles.push({
+            owner: f, x: px, y: py, vx: f.facing * 390, vy: 0,
+            r: 10, life: 1.85, color: f.color, kind: "bat", hitTargets: new Set(),
+            def: { ...def, damage: 7, lifesteal: 2.5 }
+          });
+          SFX.shootByChar(f.char);
+        } else {
+          const cfg = {
+            bolt:      { spd: 560, vy: 0, r: 10, life: 1.4, kind: "bolt", def },
+            laser:     { spd: 820, vy: 0, r: 8,  life: 1.15, kind: "laser", def },
+            rock:      { spd: 370, vy: -45, r: 18, life: 1.6, kind: "rock", def: { ...def, damage: 14, baseKB: 255, kbGrowth: 370, shieldDamage: 26 } },
+            ice:       { spd: 520, vy: 0, r: 11, life: 1.35, kind: "ice", def: { ...def, damage: 9, chill: 1.6 } },
+            thunder:   { spd: 700, vy: 0, r: 9,  life: 1.25, kind: "thunder", wave: true, def },
+            swordBeam: { spd: 620, vy: 0, r: 13, life: 1.2, kind: "swordBeam", def: { ...def, damage: 10 } },
+            fire:      { spd: 490, vy: 0, r: 12, life: 1.35, kind: "fire", def: { ...def, damage: 10, baseKB: 185, kbGrowth: 240 } }
+          }[mode] || { spd: 560, vy: 0, r: 10, life: 1.4, kind: "bolt", def };
+
+          projectiles.push({
+            owner: f, x: px, y: py, vx: f.facing * cfg.spd, vy: cfg.vy, baseY: py, age: 0, wave: !!cfg.wave,
+            r: cfg.r, life: cfg.life, color: f.color, kind: cfg.kind, hitTargets: new Set(), def: cfg.def
+          });
+          SFX.shootByChar(f.char);
+        }
+        spawnParticles(px, py, f.color, 6, 120, 3);
+      }
+
+      function performLedgeAction(f, choice) {
         const mainPlat = getCurrentStage().main;
         const side = f.ledgeState.side;
         const inDir = side === "left" ? 1 : -1;
@@ -1365,42 +2230,29 @@
         if (!f.isCpu) recordLedgeChoice(choice);
 
         if (choice === "drop") {
-          f.x += -inDir * 12;
-          f.y += 12;
-          f.vy = 110;
+          f.x += -inDir * 12; f.y += 12; f.vy = 110;
           return;
         }
 
-        // 崖上へ復帰
         f.y = mainPlat.y - f.h / 2 - 2;
-        f.jumpsLeft = 2;
+        f.jumpsLeft = f.char.maxJumps;
         f.upSpecialAvailable = true;
 
         if (choice === "jump") {
           f.x = side === "left" ? mainPlat.x + 22 : mainPlat.x + mainPlat.w - 22;
-          f.vy = -490;
-          f.vx = inDir * 160;
-          f.invulnTimer = 0.22;
-          SFX.jump();
+          f.vy = -490; f.vx = inDir * 160; f.invulnTimer = 0.22;
+          SFX.jump(f.char);
         } else if (choice === "roll") {
           f.x = side === "left" ? mainPlat.x + 28 : mainPlat.x + mainPlat.w - 28;
-          f.dodgeTimer = 0.26;
-          f.invulnTimer = 0.30;
-          f.vx = inDir * 440;
-          f.vy = 0;
-          SFX.jump();
+          f.dodgeTimer = 0.26; f.invulnTimer = 0.30; f.vx = inDir * 440; f.vy = 0;
+          SFX.jump(f.char);
         } else if (choice === "attack") {
           f.x = side === "left" ? mainPlat.x + 26 : mainPlat.x + mainPlat.w - 26;
-          f.invulnTimer = 0.24;
-          f.vx = inDir * 180;
-          f.grounded = true;
+          f.invulnTimer = 0.24; f.vx = inDir * 180; f.grounded = true;
           startAttack(f, "ledgeAttack");
         } else {
-          // normal climb
           f.x = side === "left" ? mainPlat.x + 26 : mainPlat.x + mainPlat.w - 26;
-          f.invulnTimer = 0.20;
-          f.vx = inDir * 90;
-          f.grounded = true;
+          f.invulnTimer = 0.20; f.vx = inDir * 90; f.grounded = true;
         }
       }
 
@@ -1409,39 +2261,29 @@
         if (f.invulnTimer > 0) f.invulnTimer -= dt;
         if (f.dodgeCooldown > 0) f.dodgeCooldown -= dt;
         if (f.projCooldown > 0) f.projCooldown -= dt;
+        if (f.rushCooldown > 0) f.rushCooldown -= dt;
         if (f.dropThroughTimer > 0) f.dropThroughTimer -= dt;
         if (f.ledgeCooldown > 0) f.ledgeCooldown -= dt;
         if (f.bubbleTimer > 0) f.bubbleTimer -= dt;
+        if (f.chillTimer > 0) f.chillTimer -= dt;
 
-        // リスポーン待機
         if (f.respawnTimer > 0) {
           f.respawnTimer -= dt;
           if (f.respawnTimer <= 0) {
             f.x = f.isCpu ? 620 : 380;
-            f.y = 140;
-            f.vx = 0;
-            f.vy = 0;
-            f.damage = 0;
-            f.jumpsLeft = 2;
+            f.y = 140; f.vx = 0; f.vy = 0; f.damage = 0;
+            f.jumpsLeft = f.char.maxJumps;
             f.upSpecialAvailable = true;
             f.invulnTimer = 1.6;
-            f.hitstunTimer = 0;
-            f.attack = null;
-            f.ledgeState = null;
-            f.shieldHp = 100;
-            f.shieldBrokenTimer = 0;
+            f.hitstunTimer = 0; f.chillTimer = 0;
+            f.attack = null; f.superArmor = false; f.ledgeState = null;
+            f.shieldHp = 100; f.shieldBrokenTimer = 0;
             spawnParticles(f.x, f.y, f.color, 20, 170, 4);
           }
           return;
         }
 
-        // 入力取得
-        let moveDir = 0;
-        let wantJump = false;
-        let wantDrop = false;
-        let wantGuard = false;
-        let wantDodge = false;
-        let wantAtk = null;
+        let moveDir = 0, wantJump = false, wantDrop = false, wantGuard = false, wantDodge = false, wantAtk = null;
 
         if (!f.isCpu) {
           const left = keysDown.has("KeyA") || keysDown.has("ArrowLeft");
@@ -1452,10 +2294,10 @@
           wantGuard = keysDown.has("KeyS") || keysDown.has("ArrowDown");
           wantDodge = keysJustPressed.has("ShiftLeft") || keysJustPressed.has("ShiftRight");
 
-          if (keysJustPressed.has("KeyJ")) wantAtk = "weak1";
-          else if (keysJustPressed.has("KeyK")) {
-            wantAtk = (!f.grounded && wantGuard) ? "meteor" : "strong";
-          } else if (keysJustPressed.has("KeyU")) wantAtk = "projectile";
+          if (keysJustPressed.has("KeyL")) wantAtk = "bair";
+          else if (keysJustPressed.has("KeyJ")) wantAtk = (!f.grounded && wantGuard) ? "bair" : "weak1";
+          else if (keysJustPressed.has("KeyK")) wantAtk = (!f.grounded && wantGuard) ? "meteor" : "strong";
+          else if (keysJustPressed.has("KeyU")) wantAtk = "projectile";
           else if (keysJustPressed.has("KeyI")) wantAtk = "antiAir";
           else if (keysJustPressed.has("KeyO")) wantAtk = "rush";
           else if (keysJustPressed.has("KeyH")) wantAtk = "grab";
@@ -1471,51 +2313,46 @@
           cpuRuntime.wantAction = null;
         }
 
-        // 崖掴まり中の分岐処理
         if (f.ledgeState) {
           f.ledgeState.timer += dt;
-          f.vx = 0;
-          f.vy = 0;
+          f.vx = 0; f.vy = 0;
           const side = f.ledgeState.side;
           const inDir = side === "left" ? 1 : -1;
 
           if (!f.isCpu) {
-            if (wantJump) return performLedgeAction(f, "jump", moveDir);
-            if (wantAtk === "weak1" || wantAtk === "strong" || wantAtk === "meteor") return performLedgeAction(f, "attack", moveDir);
-            if (wantDodge) return performLedgeAction(f, "roll", moveDir);
+            if (wantJump) return performLedgeAction(f, "jump");
+            if (wantAtk === "weak1" || wantAtk === "strong" || wantAtk === "meteor" || wantAtk === "bair") {
+              return performLedgeAction(f, "attack");
+            }
+            if (wantDodge) return performLedgeAction(f, "roll");
             if (f.ledgeState.timer > 0.14) {
-              if (moveDir === inDir) return performLedgeAction(f, "normal", moveDir);
+              if (moveDir === inDir) return performLedgeAction(f, "normal");
               if (moveDir === -inDir || keysJustPressed.has("KeyS") || keysJustPressed.has("ArrowDown")) {
-                return performLedgeAction(f, "drop", moveDir);
+                return performLedgeAction(f, "drop");
               }
             }
           } else {
-            if (wantJump) return performLedgeAction(f, "jump", moveDir);
-            if (wantAtk === "ledgeAttack") return performLedgeAction(f, "attack", moveDir);
-            if (wantAtk === "ledgeRoll") return performLedgeAction(f, "roll", moveDir);
-            if (moveDir === inDir && f.ledgeState.timer > 0.25) return performLedgeAction(f, "normal", moveDir);
+            if (wantJump) return performLedgeAction(f, "jump");
+            if (wantAtk === "ledgeAttack") return performLedgeAction(f, "attack");
+            if (wantAtk === "ledgeRoll") return performLedgeAction(f, "roll");
+            if (moveDir === inDir && f.ledgeState.timer > 0.25) return performLedgeAction(f, "normal");
           }
 
-          if (f.ledgeState && f.ledgeState.timer >= 2.2) {
-            performLedgeAction(f, "normal", inDir);
-          }
+          if (f.ledgeState && f.ledgeState.timer >= 2.2) performLedgeAction(f, "normal");
           return;
         }
 
-        // シールドブレイク硬直
         if (f.shieldBrokenTimer > 0) {
           f.shieldBrokenTimer -= dt;
-          f.shielding = false;
+          f.shielding = false; f.superArmor = false;
           if (Math.random() < 0.25) spawnParticles(f.x, f.y - 34, "#facc15", 1, 70, 3);
           applyPhysics(f, dt);
           return;
         }
 
-        // 吹き飛び硬直中
         if (f.hitstunTimer > 0) {
           f.hitstunTimer -= dt;
-          f.shielding = false;
-          f.attack = null;
+          f.shielding = false; f.attack = null; f.superArmor = false;
           f.tumbleAngle += (f.vx >= 0 ? 1 : -1) * 14 * dt;
           f.vx += moveDir * 195 * dt;
           if (Math.random() < 0.55) {
@@ -1526,10 +2363,9 @@
         }
         f.tumbleAngle = 0;
 
-        // 回避ステップ中
         if (f.dodgeTimer > 0) {
           f.dodgeTimer -= dt;
-          f.shielding = false;
+          f.shielding = false; f.superArmor = false;
           if (Math.random() < 0.55) spawnParticles(f.x, f.y, f.color, 1, 40, 4);
           applyPhysics(f, dt);
           return;
@@ -1538,39 +2374,108 @@
         // 攻撃中の処理
         if (f.attack) {
           const atk = f.attack;
-          const def = MOVE_DEFS[atk.type];
+          const def = atk.def;
           atk.timer += dt;
 
           if (def.chainTo && wantAtk === "weak1") atk.bufferedNext = def.chainTo;
 
           if (atk.type === "projectile" && !atk.spawnedProj && atk.timer >= def.startup) {
             atk.spawnedProj = true;
-            projectiles.push({
-              owner: f,
-              x: f.x + f.facing * 28,
-              y: f.y - 4,
-              vx: f.facing * 560,
-              vy: 0,
-              r: 10,
-              life: 1.45,
-              color: f.color,
-              def
-            });
-            SFX.shoot();
-            spawnParticles(f.x + f.facing * 26, f.y - 4, f.color, 6, 120, 3);
+            spawnCharacterProjectileOrTrap(f, atk);
           }
 
-          if (atk.type === "rush") {
-            if (atk.timer < def.startup + def.active) {
-              f.vx = f.facing * 495;
-              f.vy = Math.min(f.vy, 20);
-            } else {
-              f.vx *= 0.85;
+          // アクティブ突入時の固有ギミック（踏み込み・強制起爆・自爆・背後射撃・SE）
+          if (!atk.triggeredActiveFx && atk.timer >= def.startup) {
+            atk.triggeredActiveFx = true;
+            if (def.shootSfx) SFX.shootByChar(f.char);
+            if (def.dashStep) {
+              f.vx = f.facing * def.dashStep;
+            }
+            if (def.selfPush) {
+              f.vx = f.facing * def.selfPush;
+            }
+            if (def.fxStyle === "explosion") {
+              SFX.explode();
+              screenShake = Math.max(screenShake, 9);
+              spawnParticles(f.x + f.facing * 36, f.y, "#facc15", 22, 320, 5);
+            }
+            if (def.detonateMines) {
+              // ニャンクスKで近くの自分の地雷を強制起爆
+              for (let mi = traps.length - 1; mi >= 0; mi--) {
+                const tr = traps[mi];
+                if (tr.owner === f && Math.hypot(tr.x - f.x, tr.y - f.y) < 160) {
+                  SFX.explode();
+                  spawnParticles(tr.x, tr.y, "#facc15", 22, 300, 5);
+                  if (other.respawnTimer <= 0 && Math.hypot(tr.x - other.x, tr.y - other.y) < 88) {
+                    applyHit(f, other, MOVE_DEFS.bombExplosion, { hitTargets: new Set() }, other.x >= tr.x ? 1 : -1);
+                  }
+                  traps.splice(mi, 1);
+                }
+              }
+            }
+            if (def.isBackShot) {
+              // ルナの背面流れ星弾
+              projectiles.push({
+                owner: f, x: f.x - f.facing * 24, y: f.y - 2,
+                vx: -f.facing * 560, vy: 0, r: 9, life: 0.75, color: "#fde047", kind: "bolt",
+                hitTargets: new Set(), def
+              });
+              SFX.shootByChar(f.char);
             }
           }
 
-          if (
+          if (atk.type === "rush") {
+            const rm = f.char.rushMode;
+            if (DASH_RUSH_MODES.has(rm)) {
+              if (atk.timer < def.startup + def.active) {
+                const spd = rm === "thunderDash" ? 640 : rm === "armorTackle" ? 460 : rm === "dragonDive" ? 560 : 510;
+                f.vx = f.facing * spd;
+                f.vy = rm === "dragonDive" ? 140 : Math.min(f.vy, -35);
+              } else {
+                f.vx *= 0.85;
+                f.superArmor = false;
+              }
+            } else if ((rm === "warpSlash" || rm === "meteorWarp") && !atk.spawnedProj && atk.timer >= def.startup) {
+              atk.spawnedProj = true;
+              spawnParticles(f.x, f.y, f.color, 14, 220, 4);
+              f.x += f.facing * 130;
+              if (rm === "meteorWarp") f.vy = -120;
+              SFX.warp();
+              spawnParticles(f.x, f.y, "#ffffff", 12, 200, 4);
+            } else if (rm === "recoilShot" && !atk.spawnedProj && atk.timer >= def.startup) {
+              atk.spawnedProj = true;
+              projectiles.push({
+                owner: f, x: f.x + f.facing * 32, y: f.y - 4,
+                vx: f.facing * 860, vy: 0, r: 12, life: 1.0, color: "#fde047", kind: "chargeLaser",
+                hitTargets: new Set(), def
+              });
+              f.vx = -f.facing * 380;
+              f.vy = -195;
+              f.grounded = false;
+              SFX.shootByChar(f.char);
+              spawnParticles(f.x + f.facing * 30, f.y - 4, "#fde047", 12, 220, 4);
+            } else if (rm === "bombThrow" && !atk.spawnedProj && atk.timer >= def.startup) {
+              atk.spawnedProj = true;
+              traps.push({
+                owner: f, kind: "bomb", x: f.x + f.facing * 24, y: f.y - 12,
+                vx: f.facing * 340, vy: -310, r: 12, armTimer: 0.12, life: 1.45,
+                color: f.color, def: MOVE_DEFS.bombExplosion
+              });
+              SFX.shootByChar(f.char);
+            } else if (rm === "blizzard" && !atk.spawnedProj && atk.timer >= def.startup) {
+              atk.spawnedProj = true;
+              SFX.shootByChar(f.char);
+              spawnParticles(f.x + f.facing * 48, f.y, "#cffafe", 22, 260, 5);
+            }
+          }
+
+          const usesMeleeBox =
             atk.type !== "projectile" &&
+            !def.isBackShot &&
+            !(atk.type === "rush" && (f.char.rushMode === "recoilShot" || f.char.rushMode === "bombThrow"));
+
+          if (
+            usesMeleeBox &&
             atk.timer >= def.startup &&
             atk.timer <= def.startup + def.active &&
             !atk.hitTargets.has(other)
@@ -1583,7 +2488,10 @@
             const oBottom = other.y + other.h / 2;
 
             if (hbX < oRight && hbX + def.rangeX > oLeft && hbY < oBottom && hbY + def.rangeY > oTop && other.respawnTimer <= 0) {
-              applyHit(f, other, def, atk);
+              const hitDir = (def.offsetX === 0 && def.fxStyle === "quake" || def.fxStyle === "star")
+                ? (other.x >= f.x ? 1 : -1)
+                : null;
+              applyHit(f, other, def, atk, hitDir);
             }
           }
 
@@ -1592,13 +2500,14 @@
             startAttack(f, atk.bufferedNext);
           } else if (atk.timer >= totalDur) {
             f.attack = null;
+            f.superArmor = false;
           }
 
           if (!f.grounded && atk.type !== "rush") {
             f.vx += moveDir * 520 * dt;
-            f.vx = Math.max(-280, Math.min(280, f.vx));
-          } else if (f.grounded && atk.type !== "rush") {
-            f.vx *= 0.78;
+            f.vx = Math.max(-340, Math.min(340, f.vx));
+          } else if (f.grounded && atk.type !== "rush" && !def.dashStep) {
+            f.vx *= 0.80;
           }
 
           applyPhysics(f, dt);
@@ -1609,13 +2518,14 @@
         if (wantGuard && f.grounded && f.shieldHp > 2) {
           if (!f.shielding && !f.isCpu) recordPlayerAction("guard");
           f.shielding = true;
-          f.shieldHp = Math.max(0, f.shieldHp - 18 * dt);
+          const drainRate = f.char.id === "alice" ? 9 : 18;
+          f.shieldHp = Math.max(0, f.shieldHp - drainRate * dt);
           f.vx *= 0.72;
           if (f.shieldHp <= 0) {
             f.shieldBrokenTimer = 2.0;
             f.shielding = false;
             addFloatText(f.x, f.y - 40, "SHIELD BREAK!", "#facc15", 1.2);
-            SFX.hitHeavy();
+            SFX.hitByChar(other.char, true, false, false);
           }
           if (wantDodge && f.dodgeCooldown <= 0) {
             triggerDodge(f, moveDir);
@@ -1628,17 +2538,15 @@
           }
         } else {
           f.shielding = false;
-          f.shieldHp = Math.min(100, f.shieldHp + 14 * dt);
+          const regenRate = f.char.id === "alice" ? 24 : 14;
+          f.shieldHp = Math.min(100, f.shieldHp + regenRate * dt);
         }
 
         if (wantDrop && f.grounded && f.onPassThrough) {
-          f.dropThroughTimer = 0.22;
-          f.grounded = false;
-          f.y += 4;
-          f.vy = 140;
+          f.dropThroughTimer = 0.22; f.grounded = false; f.y += 4; f.vy = 140;
         }
 
-        if (!f.grounded && wantGuard && wantAtk !== "meteor" && f.vy > -40) {
+        if (!f.grounded && wantGuard && wantAtk !== "meteor" && wantAtk !== "bair" && f.vy > -40) {
           f.vy = Math.max(f.vy, 540);
         }
 
@@ -1651,10 +2559,12 @@
         if (wantAtk && !f.shielding) {
           if (wantAtk === "projectile" && f.projCooldown > 0) {
             // cooldown
+          } else if (wantAtk === "rush" && f.rushCooldown > 0) {
+            // cooldown
           } else if (wantAtk === "antiAir" && !f.grounded && !f.upSpecialAvailable) {
-            // already used upB
+            // upB used
           } else {
-            if (moveDir !== 0) f.facing = moveDir;
+            if (moveDir !== 0 && wantAtk !== "bair") f.facing = moveDir;
             if (!f.isCpu) recordPlayerAction(wantAtk);
             if (wantAtk === "antiAir" && !f.grounded) f.upSpecialAvailable = false;
             startAttack(f, wantAtk);
@@ -1663,15 +2573,16 @@
         }
 
         if (!f.shielding) {
-          const maxSpeed = 305;
-          const accel = f.grounded ? 2200 : 1250;
+          const chillMult = f.chillTimer > 0 ? 0.58 : 1.0;
+          const maxSpeed = f.char.moveSpeed * chillMult;
+          const accel = f.grounded ? (f.char.id === "yukina" ? 1350 : 2250) : 1320;
           if (moveDir !== 0) {
             f.facing = moveDir;
             f.vx += moveDir * accel * dt;
             if (Math.abs(f.vx) > maxSpeed) f.vx = moveDir * maxSpeed;
             if (!f.isCpu && Math.random() < 0.04) recordPlayerAction("approach");
           } else {
-            const friction = f.grounded ? 1900 : 420;
+            const friction = f.grounded ? f.char.groundFriction : 380;
             if (Math.abs(f.vx) <= friction * dt) f.vx = 0;
             else f.vx -= Math.sign(f.vx) * friction * dt;
           }
@@ -1682,11 +2593,11 @@
           if (isSecond && f.isCpu && !brain.unlocked.includes("jump2")) {
             // locked
           } else {
-            f.vy = isSecond ? -470 : -515;
+            f.vy = isSecond ? -f.char.airJumpPower : -f.char.jumpPower;
             f.grounded = false;
             f.jumpsLeft--;
             f.shielding = false;
-            SFX.jump();
+            SFX.jump(f.char);
             spawnParticles(f.x, f.y + f.h / 2, isSecond ? "#e2e8f0" : f.color, 7, 110, 3);
             if (!f.isCpu) recordPlayerAction(isSecond ? "jump2" : "jump");
           }
@@ -1702,14 +2613,14 @@
         f.invulnTimer = 0.24;
         f.dodgeCooldown = 0.55;
         f.shielding = false;
-        f.vx = dir * 460;
+        f.vx = dir * (f.char.id === "hayate" ? 560 : 460);
         f.vy = Math.min(f.vy, 0);
-        SFX.jump();
+        SFX.jump(f.char);
       }
 
       function applyPhysics(f, dt) {
-        const GRAVITY = 1320;
-        const MAX_FALL = 740;
+        const GRAVITY = f.char.gravity;
+        const MAX_FALL = f.char.maxFall;
         const prevBottom = f.y + f.h / 2;
         const platforms = getStagePlatforms();
         const mainPlat = getCurrentStage().main;
@@ -1721,7 +2632,6 @@
         f.grounded = false;
         f.onPassThrough = false;
 
-        // 足場との着地判定＆メテオの地上バウンド
         if (f.vy >= 0) {
           const currBottom = f.y + f.h / 2;
           const halfW = f.w * 0.42;
@@ -1729,52 +2639,52 @@
             if (plat.passThrough && f.dropThroughTimer > 0) continue;
             const withinX = f.x + halfW > plat.x && f.x - halfW < plat.x + plat.w;
             if (withinX && prevBottom <= plat.y + 8 && currBottom >= plat.y) {
-              // 吹っ飛び中にメテオ等で強く地面に叩きつけられたらバウンド！
               if (f.hitstunTimer > 0 && f.vy > 340) {
                 f.y = plat.y - f.h / 2;
                 f.vy = -f.vy * 0.62;
                 f.vx *= 0.85;
                 spawnParticles(f.x, plat.y, "#facc15", 12, 180, 4);
-                SFX.hitHeavy();
+                SFX.hitByChar(f.char, true, false, false);
                 break;
+              }
+              // ゴルム（タイタン）メテオ降下着地時の地震発生
+              if (f.attack && f.attack.def.quakeOnLand) {
+                const other = f === p1 ? p2 : p1;
+                SFX.explode();
+                screenShake = Math.max(screenShake, 10);
+                spawnParticles(f.x, plat.y, "#fb923c", 18, 260, 5);
+                if (other.respawnTimer <= 0 && Math.abs(other.x - f.x) < 105 && Math.abs(other.y - f.y) < 60 && !f.attack.hitTargets.has(other)) {
+                  applyHit(f, other, MOVE_DEFS.quakeSplash, f.attack, other.x >= f.x ? 1 : -1);
+                }
               }
               f.y = plat.y - f.h / 2;
               f.vy = 0;
               f.grounded = true;
               f.onPassThrough = plat.passThrough;
-              f.jumpsLeft = 2;
+              f.jumpsLeft = f.char.maxJumps;
               f.upSpecialAvailable = true;
               break;
             }
           }
         }
 
-        // 崖掴まり判定
         if (!f.grounded && f.vy > -60 && f.ledgeCooldown <= 0 && f.hitstunTimer <= 0 && !f.ledgeState) {
           const leftLedgeX = mainPlat.x;
           const rightLedgeX = mainPlat.x + mainPlat.w;
           const ledgeY = mainPlat.y + 10;
 
-          if (Math.abs(f.x - leftLedgeX) < 26 && Math.abs(f.y - ledgeY) < 32 && f.x <= leftLedgeX + 8) {
-            f.x = leftLedgeX - 10;
-            f.y = ledgeY + 12;
-            f.facing = 1;
+          if (Math.abs(f.x - leftLedgeX) < 28 && Math.abs(f.y - ledgeY) < 34 && f.x <= leftLedgeX + 10) {
+            f.x = leftLedgeX - 10; f.y = ledgeY + 12; f.facing = 1;
             f.ledgeState = { side: "left", timer: 0 };
-            f.attack = null;
-            f.invulnTimer = 0.45;
-            f.jumpsLeft = 2;
-            f.upSpecialAvailable = true;
+            f.attack = null; f.superArmor = false; f.invulnTimer = 0.45;
+            f.jumpsLeft = f.char.maxJumps; f.upSpecialAvailable = true;
             cpuRuntime.ledgeDecisionTimer = 0.25 + Math.random() * 0.2;
             SFX.ledge();
-          } else if (Math.abs(f.x - rightLedgeX) < 26 && Math.abs(f.y - ledgeY) < 32 && f.x >= rightLedgeX - 8) {
-            f.x = rightLedgeX + 10;
-            f.y = ledgeY + 12;
-            f.facing = -1;
+          } else if (Math.abs(f.x - rightLedgeX) < 28 && Math.abs(f.y - ledgeY) < 34 && f.x >= rightLedgeX - 10) {
+            f.x = rightLedgeX + 10; f.y = ledgeY + 12; f.facing = -1;
             f.ledgeState = { side: "right", timer: 0 };
-            f.attack = null;
-            f.invulnTimer = 0.45;
-            f.jumpsLeft = 2;
-            f.upSpecialAvailable = true;
+            f.attack = null; f.superArmor = false; f.invulnTimer = 0.45;
+            f.jumpsLeft = f.char.maxJumps; f.upSpecialAvailable = true;
             cpuRuntime.ledgeDecisionTimer = 0.25 + Math.random() * 0.2;
             SFX.ledge();
           }
@@ -1785,14 +2695,15 @@
         }
       }
 
-      // ===== ヒット＆吹っ飛び＆致命閃光演出 =====
+      // ===== ヒット＆吹っ飛び＆キャラ別パッシブ =====
       function applyHit(attacker, defender, def, atk, overrideDir = null) {
         if (defender.invulnTimer > 0) return;
-        const dir = overrideDir || attacker.facing;
+        const dir = overrideDir || (def.isBackAttack ? -attacker.facing : attacker.facing);
 
         if (defender.shielding && !def.isGrab) {
           atk.hitTargets.add(defender);
-          defender.shieldHp = Math.max(0, defender.shieldHp - (def.shieldDamage || 10));
+          const dmgShield = (def.shieldDamage || 10) * (defender.char.id === "alice" ? 0.55 : 1.0);
+          defender.shieldHp = Math.max(0, defender.shieldHp - dmgShield);
           defender.vx = dir * 120;
           hitstopTimer = 0.04;
           SFX.guard();
@@ -1803,21 +2714,41 @@
             defender.shieldBrokenTimer = 2.0;
             defender.shielding = false;
             addFloatText(defender.x, defender.y - 52, "SHIELD BREAK!", "#facc15", 1.2);
-            SFX.hitHeavy();
+            SFX.hitByChar(attacker.char, true, false, false);
           }
           return;
         }
 
         atk.hitTargets.add(defender);
         defender.damage = Math.min(999, defender.damage + def.damage);
-        defender.flashTimer = 0.16;
+        defender.flashTimer = 0.14;
+
+        if (def.lifesteal && attacker.damage > 0) {
+          attacker.damage = Math.max(0, attacker.damage - def.lifesteal);
+          addFloatText(attacker.x, attacker.y - 34, `-${def.lifesteal}%`, "#c084fc", 0.8);
+        }
+
+        if (def.chill) {
+          defender.chillTimer = def.chill;
+          addFloatText(defender.x, defender.y - 52, "FROZEN SLOW!", "#67e8f9", 0.85);
+        }
+
+        if (defender.superArmor && !def.isGrab) {
+          hitstopTimer = 0.04;
+          SFX.armor();
+          spawnParticles(defender.x, defender.y, "#fb923c", 10, 180, 4);
+          addFloatText(defender.x, defender.y - 38, `ARMOR! +${def.damage}%`, "#fb923c", 0.95);
+          return;
+        }
+
         defender.attack = null;
+        defender.superArmor = false;
         defender.ledgeState = null;
         defender.shielding = false;
         defender.upSpecialAvailable = true;
 
         const dmgScale = 0.35 + (defender.damage / 100) * 1.18;
-        const kbPower = def.baseKB + def.kbGrowth * dmgScale;
+        const kbPower = (def.baseKB + def.kbGrowth * dmgScale) / defender.char.weight;
         const rad = (def.angleDeg * Math.PI) / 180;
 
         defender.vx = Math.cos(rad) * kbPower * dir;
@@ -1827,7 +2758,8 @@
 
         const mainPlat = getCurrentStage().main;
         const offStage = defender.x < mainPlat.x || defender.x > mainPlat.x + mainPlat.w;
-        const isFatalBlast = (def.isHeavy && kbPower >= 760) || (def.isMeteor && defender.damage >= 55 && offStage);
+        const isFatalBlast = (def.isHeavy && kbPower >= 740) || (def.isMeteor && defender.damage >= 55 && offStage);
+        const isHeavyHit = def.damage >= 12 || defender.damage >= 90;
 
         if (isFatalBlast) {
           fatalFlashTimer = 0.24;
@@ -1835,14 +2767,12 @@
           slowMoTimer = 0.32;
           timeScale = 0.35;
           screenShake = 16;
-          SFX.fatal();
+          SFX.hitByChar(attacker.char, true, !!def.isMeteor, true);
           addFloatText(defender.x, defender.y - 52, def.isMeteor ? "METEOR SMASH!!" : "CRITICAL HIT!", "#ef4444", 1.35);
         } else {
           hitstopTimer = def.hitstop || 0.06;
           screenShake = Math.min(13, 3 + kbPower / 90);
-          if (def.isMeteor) SFX.meteor();
-          else if (def.damage >= 12 || defender.damage >= 90) SFX.hitHeavy();
-          else SFX.hitLight();
+          SFX.hitByChar(attacker.char, isHeavyHit, !!def.isMeteor, false);
         }
 
         const hitX = (attacker.x + defender.x) / 2;
@@ -1858,7 +2788,7 @@
         );
       }
 
-      // ===== 撃墜＆試合終了・忘却減衰付き学習 =====
+      // ===== 撃墜＆試合終了 =====
       function onFighterKO(loser) {
         SFX.ko();
         screenShake = 18;
@@ -1909,15 +2839,11 @@
         }
 
         if (newlyLearned.length === 0 && brain.unlocked.length < CPU_SKILLS.length) {
-          let bestSkill = null;
-          let bestVal = -1;
+          let bestSkill = null, bestVal = -1;
           for (const skill of LEARNABLE_SKILLS) {
             if (!brain.unlocked.includes(skill.id)) {
               const v = brain.observation[skill.id] || 0;
-              if (v > bestVal) {
-                bestVal = v;
-                bestSkill = skill;
-              }
+              if (v > bestVal) { bestVal = v; bestSkill = skill; }
             }
           }
           if (bestSkill && (bestVal > 0 || brain.matchCount <= 4)) {
@@ -1929,9 +2855,7 @@
         if (newlyLearned.length > 0) SFX.learn();
 
         const topHabits = analyzeTopHabits();
-        // 直近の戦い方へ順応できるよう古い統計を減衰
         decayMemory(0.76);
-
         brain.matchCount++;
         saveBrain();
         updateHeaderAndPanels();
@@ -1940,58 +2864,26 @@
 
       function analyzeTopHabits() {
         const habits = [];
-
         const farProj = getContextBias("far", "projectile");
-        if (farProj > 0.30) {
-          habits.push({
-            label: `遠距離で飛び道具を多用 (${Math.round(farProj * 100)}%)`,
-            counter: "飛び越えジャンプ・突進接近"
-          });
-        }
-
+        if (farProj > 0.30) habits.push({ label: `遠距離で飛び道具/罠が多め (${Math.round(farProj * 100)}%)`, counter: "飛び越え・突進接近" });
         const nearGuard = getContextBias("near", "guard");
-        if (nearGuard > 0.22) {
-          habits.push({
-            label: `近距離でガードが多め (${Math.round(nearGuard * 100)}%)`,
-            counter: "投げ（ガード崩し）重視"
-          });
-        }
-
+        if (nearGuard > 0.22) habits.push({ label: `近距離でガードが多め (${Math.round(nearGuard * 100)}%)`, counter: "投げ（ガード崩し）" });
         const nearAtk = getContextBias("near", "weak1") + getContextBias("near", "strong");
-        if (nearAtk > 0.42) {
-          habits.push({
-            label: `近距離で攻撃を連打しがち (${Math.round(nearAtk * 100)}%)`,
-            counter: "ガード待ち→確定反撃"
-          });
-        }
-
-        const airAtk = getContextBias("air", "attack") + getContextBias("air", "meteor");
-        if (airAtk > 0.34) {
-          habits.push({
-            label: `空中飛び込み／メテオ多め (${Math.round(airAtk * 100)}%)`,
-            counter: "対空アッパー迎撃"
-          });
-        }
-
+        if (nearAtk > 0.42) habits.push({ label: `近距離で攻撃を連打しがち (${Math.round(nearAtk * 100)}%)`, counter: "ガード待ち→反撃" });
+        const airAtk = getContextBias("air", "attack") + getContextBias("air", "meteor") + getContextBias("air", "bair");
+        if (airAtk > 0.34) habits.push({ label: `空中攻め／空後・メテオ多め (${Math.round(airAtk * 100)}%)`, counter: "対空迎撃" });
         const ledgeAtk = getContextBias("ledge", "attack");
         const ledgeRoll = getContextBias("ledge", "roll");
-        if (ledgeAtk > 0.34) {
-          habits.push({ label: `崖上がりが攻撃偏重 (${Math.round(ledgeAtk * 100)}%)`, counter: "崖際ガード待ち反撃" });
-        } else if (ledgeRoll > 0.34) {
-          habits.push({ label: `崖上がりが回避偏重 (${Math.round(ledgeRoll * 100)}%)`, counter: "回避先へスマッシュ置き" });
-        }
+        if (ledgeAtk > 0.34) habits.push({ label: `崖上がりが攻撃偏重 (${Math.round(ledgeAtk * 100)}%)`, counter: "崖際ガード待ち反撃" });
+        else if (ledgeRoll > 0.34) habits.push({ label: `崖上がりが回避偏重 (${Math.round(ledgeRoll * 100)}%)`, counter: "回避先スマッシュ置き" });
 
-        let bestPair = null;
-        let bestProb = 0;
+        let bestPair = null, bestProb = 0;
         for (const [prev, row] of Object.entries(brain.transitions)) {
           const total = Object.values(row).reduce((a, b) => a + b, 0);
           if (total < 2.5) continue;
           for (const [next, cnt] of Object.entries(row)) {
             const p = cnt / total;
-            if (p > bestProb && p >= 0.4) {
-              bestProb = p;
-              bestPair = { prev, next, p };
-            }
+            if (p > bestProb && p >= 0.4) { bestProb = p; bestPair = { prev, next, p }; }
           }
         }
         if (bestPair) {
@@ -2000,62 +2892,259 @@
             counter: "1手目で次を先読み"
           });
         }
-
         return habits.slice(0, 4);
       }
 
       function labelAction(key) {
         const map = {
-          weak1: "弱攻撃", strong: "強スマッシュ", meteor: "メテオ",
-          projectile: "飛び道具", antiAir: "対空技", rush: "突進技",
+          weak1: "弱攻撃", strong: "固有スマッシュ", bair: "空中後ろ", meteor: "メテオ",
+          projectile: "飛び道具/罠", antiAir: "対空技", rush: "特殊技",
           grab: "投げ", guard: "ガード", dodge: "回避",
-          jump: "ジャンプ", jump2: "2段ジャンプ"
+          jump: "ジャンプ", jump2: "多段ジャンプ"
         };
         return map[key] || key;
       }
 
-      // ===== オーバーレイUI =====
+      // ===== おはじきUI =====
       const overlayEl = document.getElementById("overlay");
       const modalEl = document.getElementById("modalContent");
+
+      const SLOT_IDS = [...CHAR_LIST.map(c => c.id), "random"];
+      let holdingPuck = null;
+      let dragMoved = false;
+      let dragStartPos = { x: 0, y: 0 };
+      let suppressSlotClickUntil = 0;
+
+      function drawSlotIcons() {
+        modalEl.querySelectorAll(".char-slot canvas").forEach(cv => {
+          const id = cv.dataset.char;
+          const ictx = cv.getContext("2d");
+          ictx.clearRect(0, 0, cv.width, cv.height);
+
+          if (id === "random") {
+            ictx.save();
+            ictx.translate(cv.width / 2, cv.height / 2);
+            ictx.fillStyle = "#1e293b"; ictx.strokeStyle = "#94a3b8"; ictx.lineWidth = 2.5;
+            ictx.beginPath(); ictx.arc(0, 0, 20, 0, Math.PI * 2); ictx.fill(); ictx.stroke();
+            ictx.fillStyle = "#facc15"; ictx.font = "900 24px Segoe UI, sans-serif";
+            ictx.textAlign = "center"; ictx.textBaseline = "middle"; ictx.fillText("?", 0, 1);
+            ictx.restore();
+            return;
+          }
+
+          ictx.save();
+          ictx.translate(cv.width / 2, cv.height / 2 + 5);
+          const sc = id === "titan" ? 0.72 : 0.88;
+          ictx.scale(sc, sc);
+          drawCharacterSprite(ictx, id, { facing: 1, time: 0.4 });
+          ictx.restore();
+        });
+      }
+
+      function updatePucksAndPreview() {
+        const board = modalEl.querySelector("#charBoard");
+        if (!board) return;
+        const puckP1 = modalEl.querySelector("#puckP1");
+        const puckCpu = modalEl.querySelector("#puckCpu");
+        const boardRect = board.getBoundingClientRect();
+
+        modalEl.querySelectorAll(".char-slot").forEach(slot => {
+          const id = slot.dataset.char;
+          slot.classList.toggle("has-p1", settings.p1Char === id);
+          slot.classList.toggle("has-cpu", settings.cpuChar === id);
+        });
+
+        const placePuck = (puckEl, charId, isSameSlot, offsetSign) => {
+          const slot = modalEl.querySelector(`.char-slot[data-char="${charId}"]`);
+          if (!slot || !puckEl) return;
+          const r = slot.getBoundingClientRect();
+          const cx = r.left - boardRect.left + r.width / 2 + (isSameSlot ? offsetSign * 19 : 0);
+          const cy = r.top - boardRect.top + r.height * 0.62;
+          puckEl.style.left = `${cx}px`;
+          puckEl.style.top = `${cy}px`;
+        };
+
+        const same = settings.p1Char === settings.cpuChar;
+        if (holdingPuck !== "p1") placePuck(puckP1, settings.p1Char, same, -1);
+        if (holdingPuck !== "cpu") placePuck(puckCpu, settings.cpuChar, same, 1);
+
+        const formatPreview = (tag, col, charId) => {
+          const c = CHAR_DEFS[charId];
+          if (!c) return `<strong style="color:${col};">${tag}: ランダム</strong><br>毎試合 12 体からランダム選出。`;
+          return `<strong style="color:${col};">${tag}: ${c.name}</strong> (${c.role} / ${c.maxJumps}段跳び / 速:${c.moveSpeed})<br>${c.desc}<br><span style="color:#93c5fd;">J:${c.jLabel} / K:${c.kLabel} / L:${c.lLabel} / U:${c.uLabel} / O:${c.oLabel}</span>`;
+        };
+
+        const p1Prev = modalEl.querySelector("#previewP1");
+        const cpuPrev = modalEl.querySelector("#previewCpu");
+        if (p1Prev) p1Prev.innerHTML = formatPreview("1P", "var(--p1)", settings.p1Char);
+        if (cpuPrev) cpuPrev.innerHTML = formatPreview("CPU", "var(--p2)", settings.cpuChar);
+      }
+
+      function buildCharBoardHtml() {
+        const slotsHtml = SLOT_IDS.map(id => {
+          if (id === "random") {
+            return `
+              <div class="char-slot slot-random" data-char="random">
+                <canvas width="84" height="54" data-char="random"></canvas>
+                <div class="char-slot-name" style="color:#facc15;">ランダム</div>
+                <div class="char-slot-role">12体からおまかせ</div>
+              </div>
+            `;
+          }
+          const c = CHAR_DEFS[id];
+          return `
+            <div class="char-slot" data-char="${c.id}">
+              <canvas width="84" height="54" data-char="${c.id}"></canvas>
+              <div class="char-slot-name" style="color:${c.color};">${c.name}</div>
+              <div class="char-slot-role">${c.role}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="char-board" id="charBoard">
+            <div class="char-select-grid">${slotsHtml}</div>
+            <div class="puck puck-p1" id="puckP1" title="ドラッグまたはクリックで1Pキャラを変更">1P</div>
+            <div class="puck puck-cpu" id="puckCpu" title="ドラッグまたはクリックでCPUキャラを変更">CPU</div>
+          </div>
+          <div class="char-preview-strip">
+            <div class="preview-card" id="previewP1"></div>
+            <div class="preview-card" id="previewCpu"></div>
+          </div>
+        `;
+      }
+
+      function bindCharBoardInteractions() {
+        const board = modalEl.querySelector("#charBoard");
+        const puckP1 = modalEl.querySelector("#puckP1");
+        const puckCpu = modalEl.querySelector("#puckCpu");
+        if (!board || !puckP1 || !puckCpu) return;
+
+        holdingPuck = null;
+
+        const clearHoldStyles = () => {
+          puckP1.classList.remove("holding", "pass-through");
+          puckCpu.classList.remove("holding", "pass-through");
+        };
+
+        const startHold = (who, e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          clearHoldStyles();
+          holdingPuck = who;
+          dragMoved = false;
+          dragStartPos = { x: e.clientX, y: e.clientY };
+          (who === "p1" ? puckP1 : puckCpu).classList.add("holding");
+          SFX.puckPick();
+        };
+
+        puckP1.onpointerdown = (e) => startHold("p1", e);
+        puckCpu.onpointerdown = (e) => startHold("cpu", e);
+        puckP1.onclick = (e) => e.stopPropagation();
+        puckCpu.onclick = (e) => e.stopPropagation();
+
+        const onPointerMove = (e) => {
+          if (!holdingPuck) return;
+          if (Math.hypot(e.clientX - dragStartPos.x, e.clientY - dragStartPos.y) > 6) dragMoved = true;
+          const br = board.getBoundingClientRect();
+          const el = holdingPuck === "p1" ? puckP1 : puckCpu;
+          el.style.left = `${Math.max(20, Math.min(br.width - 20, e.clientX - br.left))}px`;
+          el.style.top = `${Math.max(20, Math.min(br.height - 20, e.clientY - br.top))}px`;
+        };
+
+        const dropOnPoint = (clientX, clientY) => {
+          if (!holdingPuck) return;
+          const who = holdingPuck;
+          let hitChar = null;
+          modalEl.querySelectorAll(".char-slot").forEach(slot => {
+            const r = slot.getBoundingClientRect();
+            if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
+              hitChar = slot.dataset.char;
+            }
+          });
+          if (hitChar) {
+            if (who === "p1") settings.p1Char = hitChar;
+            else settings.cpuChar = hitChar;
+            saveSettings();
+            updateCharHint();
+            SFX.puckPlace();
+          }
+          clearHoldStyles();
+          holdingPuck = null;
+          suppressSlotClickUntil = performance.now() + 140;
+          updatePucksAndPreview();
+        };
+
+        const onPointerUp = (e) => {
+          if (!holdingPuck) return;
+          if (dragMoved) dropOnPoint(e.clientX, e.clientY);
+          else {
+            (holdingPuck === "p1" ? puckP1 : puckCpu).classList.add("pass-through");
+            suppressSlotClickUntil = performance.now() + 120;
+          }
+        };
+
+        window.onpointermove = onPointerMove;
+        window.onpointerup = onPointerUp;
+
+        modalEl.querySelectorAll(".char-slot").forEach(slot => {
+          slot.onclick = () => {
+            if (performance.now() < suppressSlotClickUntil) return;
+            const targetChar = slot.dataset.char;
+            if (holdingPuck) {
+              if (holdingPuck === "p1") settings.p1Char = targetChar;
+              else settings.cpuChar = targetChar;
+              clearHoldStyles();
+              holdingPuck = null;
+            } else {
+              settings.p1Char = targetChar;
+            }
+            saveSettings();
+            updateCharHint();
+            SFX.puckPlace();
+            updatePucksAndPreview();
+          };
+        });
+
+        drawSlotIcons();
+        requestAnimationFrame(updatePucksAndPreview);
+      }
 
       function showIntroModal() {
         matchState = "intro";
         const isFirst = brain.matchCount === 1;
         modalEl.innerHTML = `
           <h2>
-            <span>${isFirst ? "ADAPTIVE DUEL へようこそ" : `MATCH ${brain.matchCount} 準備完了`}</span>
-            <span style="font-size:0.88rem;color:var(--p2);">CPU Lv.${getCpuLevel()}</span>
+            <span>${isFirst ? "ADAPTIVE DUEL - 12人の完全個性ファイター" : `MATCH ${brain.matchCount} 準備完了`}</span>
+            <span style="font-size:0.82rem;color:var(--p2);">CPU Lv.${getCpuLevel()}</span>
           </h2>
           <p>
-            ${
-              isFirst
-                ? "1P（シアン）は最初から多彩な技・崖攻防・メテオが使えます。<br>2P（CPU）は最初<strong>超弱く、弱パンチと1段ジャンプしかできません</strong>が、戦うたびに技をコピー（同じ技を連発すると試合中にも即覚醒！）し、あなたの癖を見抜いて5戦前後で手強いライバルへ進化します。"
-                : `連戦データを引き継いでいます（習得スキル <strong>${brain.unlocked.length} / ${CPU_SKILLS.length}</strong>）。直近のあなたの戦い方に合わせて対策を更新済みです。`
-            }
+            キャラごとに<strong>大きさ・速度・ジャンプ回数・J/K/L/U/I/Oの全技</strong>が異なります！おはじきを置いて選んでください。
           </p>
+          ${buildCharBoardHtml()}
           <div class="report-grid">
             <div class="report-box">
-              <h3>ルール＆設定</h3>
+              <h3>ルール＆操作</h3>
               <ul class="report-list">
                 <li>ステージ: <strong>${getCurrentStage().name}</strong> / <strong>${settings.stocks}ストック制</strong></li>
-                <li>崖掴まり中の攻防 ＆ 空中 <kbd>S</kbd>+<kbd>K</kbd> で<strong>メテオ</strong></li>
-                <li>ダメージ（%）が溜まるほど吹っ飛び増大！</li>
+                <li>空中で <kbd>A</kbd><kbd>D</kbd> 振り向き可 / <kbd>L</kbd> or <kbd>空中S+J</kbd> <strong>空中後ろ</strong> / <kbd>空中S+K</kbd> <strong>メテオ</strong></li>
               </ul>
             </div>
             <div class="report-box">
               <h3>現在のCPUスペック</h3>
               <ul class="report-list">
-                <li>反応速度: <strong>${Math.round(getCpuCapabilities().thinkInterval * 1000)}ms</strong></li>
+                <li>反応: <strong>${Math.round(getCpuCapabilities().thinkInterval * 1000)}ms</strong> / サンプル: <strong>${brain.totalSamples}件</strong></li>
                 <li>習得技: <strong>${brain.unlocked.map(id => CPU_SKILLS.find(s => s.id === id)?.name).join("・")}</strong></li>
-                <li>蓄積サンプル: <strong>${brain.totalSamples} 件</strong></li>
               </ul>
             </div>
           </div>
           <div class="modal-actions">
+            <span style="font-size:0.74rem;color:var(--muted);">CPUおはじきを動かすとCPUのキャラだけ変更できます</span>
             <button id="modalStartBtn" class="primary">⚔️ バトル開始！（Enter / Space）</button>
           </div>
         `;
         overlayEl.classList.remove("hidden");
+        bindCharBoardInteractions();
         document.getElementById("modalStartBtn").onclick = startNewMatch;
       }
 
@@ -2063,11 +3152,11 @@
         const learnedHtml =
           newlyLearned.length > 0
             ? newlyLearned.map(s => `<span class="new-skill-badge">★ NEW: ${s.name}</span>`).join("")
-            : `<span style="color:var(--muted);font-size:0.82rem;">試合後アンロックなし（試合中覚醒または精度向上済み）</span>`;
+            : `<span style="color:var(--muted);font-size:0.77rem;">試合後アンロックなし（試合中覚醒または精度向上済み）</span>`;
 
         const habitsHtml =
           topHabits.length > 0
-            ? topHabits.map(h => `<li><strong>${h.label}</strong><br><span style="color:#fda4af;">→ 対策: ${h.counter}</span></li>`).join("")
+            ? topHabits.map(h => `<li><strong>${h.label}</strong> <span style="color:#fda4af;">→ ${h.counter}</span></li>`).join("")
             : `<li>明確な癖はまだ収集中です。次の戦いでさらに分析が進みます。</li>`;
 
         modalEl.innerHTML = `
@@ -2075,16 +3164,13 @@
             <span style="color:${playerWon ? "var(--p1)" : "var(--p2)"};">
               ${playerWon ? "🎉 YOU WIN!（1Pの勝利）" : "💀 CPU WIN!（学習AIの勝利）"}
             </span>
-            <span style="font-size:0.86rem;color:var(--accent);">次戦: CPU Lv.${getCpuLevel()}</span>
+            <span style="font-size:0.82rem;color:var(--accent);">次戦: CPU Lv.${getCpuLevel()}</span>
           </h2>
-          <p>CPUが直近の戦闘データを解析し、古い癖を忘却しつつ最新の動きに適応しました。</p>
+          ${buildCharBoardHtml()}
           <div class="report-grid">
             <div class="report-box">
-              <h3>🧠 新たに覚えた技</h3>
-              <div style="margin-top:6px;">${learnedHtml}</div>
-              <p style="font-size:0.78rem;color:var(--muted);margin-top:10px;">
-                次戦の反応間隔: <strong>${Math.round(getCpuCapabilities().thinkInterval * 1000)}ms</strong>
-              </p>
+              <h3>🧠 新たに覚えた技（次戦反応: ${Math.round(getCpuCapabilities().thinkInterval * 1000)}ms）</h3>
+              <div style="margin-top:3px;">${learnedHtml}</div>
             </div>
             <div class="report-box">
               <h3>📊 あなたの行動パターン分析</h3>
@@ -2097,39 +3183,32 @@
           </div>
         `;
         overlayEl.classList.remove("hidden");
+        bindCharBoardInteractions();
         document.getElementById("modalNextBtn").onclick = startNewMatch;
         document.getElementById("modalResetBtn").onclick = resetCpuMemory;
       }
 
       function startNewMatch() {
         ensureAudio();
-        p1 = createFighter(false);
-        p2 = createFighter(true);
-        projectiles = [];
-        particles = [];
-        floatingTexts = [];
-        koBeams = [];
-        hitstopTimer = 0;
-        screenShake = 0;
-        fatalFlashTimer = 0;
-        timeScale = 1;
-        slowMoTimer = 0;
-        matchTimer = 0;
-        sessionActionCounts = {};
-        lastPlayerAction = null;
+        holdingPuck = null;
+        activeP1CharId = resolveCharId(settings.p1Char);
+        activeCpuCharId = resolveCharId(settings.cpuChar);
+        p1 = createFighter(false, activeP1CharId, false);
+        p2 = createFighter(true, activeCpuCharId, activeP1CharId === activeCpuCharId);
+        projectiles = []; traps = []; particles = []; floatingTexts = []; koBeams = [];
+        hitstopTimer = 0; screenShake = 0; fatalFlashTimer = 0; timeScale = 1; slowMoTimer = 0;
+        matchTimer = 0; sessionActionCounts = {}; lastPlayerAction = null;
         keysJustPressed.clear();
-        cpuRuntime.predictedNext = null;
-        cpuRuntime.wantGuard = false;
-        cpuRuntime.wantAction = null;
+        cpuRuntime.predictedNext = null; cpuRuntime.wantGuard = false; cpuRuntime.wantAction = null;
         matchState = "playing";
         overlayEl.classList.add("hidden");
         updateHeaderAndPanels();
 
         if (brain.matchCount === 1) {
-          pushCpuLog("起動しました。まだ弱パンチしか分かりません…");
+          pushCpuLog(`${p2.char.name}で起動。まだ基本技しか分かりません…`);
           setCpuBubble("よろしく…！", 1.8);
         } else {
-          pushCpuLog(`学習データロード完了。スキル ${brain.unlocked.length}/${CPU_SKILLS.length} で戦闘開始！`);
+          pushCpuLog(`${p2.char.name}で参戦！習得スキル ${brain.unlocked.length}/${CPU_SKILLS.length}`);
           setCpuBubble(`Lv.${getCpuLevel()}、解析開始`, 1.8);
         }
       }
@@ -2143,10 +3222,16 @@
         showIntroModal();
       }
 
-      // ===== ダッシュボード更新 =====
+      function updateCharHint() {
+        const c = CHAR_DEFS[settings.p1Char] || CHAR_DEFS.striker;
+        document.getElementById("charMovesHint").innerHTML =
+          `<span><kbd>J</kbd>${c.jLabel}</span> <span><kbd>K</kbd>${c.kLabel}</span> <span><kbd>L</kbd>/<kbd>空S+J</kbd>${c.lLabel}</span> <span><kbd>U</kbd>${c.uLabel}</span> <span><kbd>I</kbd>${c.iLabel}</span> <span><kbd>O</kbd>${c.oLabel}</span>`;
+      }
+
       function updateHeaderAndPanels() {
         document.getElementById("matchBadge").textContent =
           `MATCH ${brain.matchCount} / CPU Lv.${getCpuLevel()} (${brain.losses}勝 ${brain.wins}敗)`;
+        updateCharHint();
         renderSkillsGrid();
         renderHabits();
         renderCpuLog();
@@ -2155,9 +3240,10 @@
       function renderSkillsGrid() {
         const grid = document.getElementById("skillsGrid");
         const unlockedSet = new Set(brain.unlocked);
-        document.getElementById("skillCountLabel").textContent = `${unlockedSet.size} / ${CPU_SKILLS.length} 習得`;
+        const learnedCount = LEARNABLE_SKILLS.filter(s => unlockedSet.has(s.id)).length;
+        document.getElementById("skillCountLabel").textContent = `${learnedCount} / ${LEARNABLE_SKILLS.length} 習得`;
 
-        grid.innerHTML = CPU_SKILLS.map(skill => {
+        grid.innerHTML = LEARNABLE_SKILLS.map(skill => {
           const isUnlocked = unlockedSet.has(skill.id);
           const obs = brain.observation[skill.id] || 0;
           const pct = isUnlocked ? 100 : Math.min(100, Math.round((obs / Math.max(1, skill.threshold)) * 100));
@@ -2177,7 +3263,7 @@
 
         const habits = analyzeTopHabits();
         if (habits.length === 0) {
-          el.innerHTML = `<div style="font-size:0.76rem;color:var(--muted);">データ収集中（${brain.totalSamples}件）。戦うほど癖を特定します。</div>`;
+          el.innerHTML = `<div style="font-size:0.75rem;color:var(--muted);">データ収集中（${brain.totalSamples}件）。戦うほど癖を特定します。</div>`;
           return;
         }
         el.innerHTML = habits.map(h => `
@@ -2192,29 +3278,23 @@
         document.getElementById("cpuLog").innerHTML = cpuLogs.map(line => `<div>${line}</div>`).join("");
       }
 
-      // ===== ヘッダーコントロール =====
       const stageSelectEl = document.getElementById("stageSelect");
       const stockSelectEl = document.getElementById("stockSelect");
       stageSelectEl.value = settings.stageId;
       stockSelectEl.value = String(settings.stocks);
 
+      document.getElementById("btnCharSelect").onclick = showIntroModal;
       stageSelectEl.onchange = () => {
-        settings.stageId = stageSelectEl.value;
-        saveSettings();
-        if (matchState === "playing") startNewMatch();
-        else showIntroModal();
+        settings.stageId = stageSelectEl.value; saveSettings();
+        if (matchState === "playing") startNewMatch(); else showIntroModal();
       };
-
       stockSelectEl.onchange = () => {
-        settings.stocks = Number(stockSelectEl.value);
-        saveSettings();
-        if (matchState === "playing") startNewMatch();
-        else showIntroModal();
+        settings.stocks = Number(stockSelectEl.value); saveSettings();
+        if (matchState === "playing") startNewMatch(); else showIntroModal();
       };
-
       document.getElementById("btnSound").onclick = (e) => {
         soundEnabled = !soundEnabled;
-        e.target.textContent = soundEnabled ? "🔊 SE: ON" : "🔇 SE: OFF";
+        e.target.textContent = soundEnabled ? "🔊 SE" : "🔇 OFF";
       };
       document.getElementById("btnRestartMatch").onclick = startNewMatch;
       document.getElementById("btnResetCpu").onclick = resetCpuMemory;
@@ -2225,6 +3305,9 @@
           startNewMatch();
         }
       });
+      window.addEventListener("resize", () => {
+        if (matchState !== "playing") updatePucksAndPreview();
+      });
 
       // ===== メイン更新 =====
       function update(rawDt) {
@@ -2232,7 +3315,6 @@
           bannerTimer -= rawDt;
           if (bannerTimer <= 0) awakeBannerEl.classList.remove("show");
         }
-
         if (matchState !== "playing") return;
 
         if (fatalFlashTimer > 0) fatalFlashTimer -= rawDt;
@@ -2240,7 +3322,6 @@
           slowMoTimer -= rawDt;
           if (slowMoTimer <= 0) timeScale = 1;
         }
-
         if (hitstopTimer > 0) {
           hitstopTimer -= rawDt;
           screenShake = Math.max(0, screenShake - 35 * rawDt);
@@ -2258,43 +3339,92 @@
         // 飛び道具更新
         for (let i = projectiles.length - 1; i >= 0; i--) {
           const pr = projectiles[i];
+          const target = pr.owner === p1 ? p2 : p1;
+          pr.age = (pr.age || 0) + dt;
+
+          if (pr.kind === "bat" && target.respawnTimer <= 0) {
+            const desiredVy = Math.max(-190, Math.min(190, (target.y - pr.y) * 2.4));
+            pr.vy += (desiredVy - pr.vy) * 4.5 * dt;
+          }
+          if (pr.wave) {
+            pr.y = pr.baseY + Math.sin(pr.age * 24) * 22;
+          } else {
+            pr.y += pr.vy * dt;
+          }
           pr.x += pr.vx * dt;
-          pr.y += pr.vy * dt;
+          if (pr.kind === "rock") pr.vy += 320 * dt;
           pr.life -= dt;
 
-          const target = pr.owner === p1 ? p2 : p1;
-          if (target.respawnTimer <= 0 && target.invulnTimer <= 0) {
+          if (!pr.hitTargets) pr.hitTargets = new Set();
+          if (target.respawnTimer <= 0 && target.invulnTimer <= 0 && !pr.hitTargets.has(target)) {
             if (Math.abs(pr.x - target.x) < target.w / 2 + pr.r && Math.abs(pr.y - target.y) < target.h / 2 + pr.r) {
-              applyHit(pr.owner, target, pr.def, { hitTargets: new Set() }, Math.sign(pr.vx) || 1);
-              projectiles.splice(i, 1);
-              continue;
+              applyHit(pr.owner, target, pr.def, pr, Math.sign(pr.vx) || 1);
+              if (pr.kind !== "chargeLaser" && pr.kind !== "gravity") {
+                projectiles.splice(i, 1);
+                continue;
+              }
             }
           }
-          if (pr.life <= 0 || pr.x < -100 || pr.x > W + 100) projectiles.splice(i, 1);
+          if (pr.life <= 0 || pr.x < -100 || pr.x > W + 100 || pr.y > H + 100) projectiles.splice(i, 1);
         }
 
-        // 撃墜ビーム更新
+        // トラップ・ボム更新
+        const plats = getStagePlatforms();
+        for (let i = traps.length - 1; i >= 0; i--) {
+          const tr = traps[i];
+          tr.armTimer = Math.max(0, tr.armTimer - dt);
+          tr.life -= dt;
+          tr.vy += 1100 * dt;
+          const prevY = tr.y;
+          tr.x += tr.vx * dt;
+          tr.y += tr.vy * dt;
+
+          for (const plat of plats) {
+            if (tr.vy >= 0 && tr.x > plat.x && tr.x < plat.x + plat.w && prevY <= plat.y && tr.y >= plat.y - 6) {
+              tr.y = plat.y - 6;
+              if (tr.kind === "bomb" && Math.abs(tr.vy) > 90) {
+                tr.vy = -tr.vy * (tr.bounce ? 0.68 : 0.35);
+                tr.vx *= tr.bounce ? 0.85 : 0.55;
+              } else {
+                tr.vy = 0; tr.vx *= 0.8;
+              }
+              break;
+            }
+          }
+
+          const target = tr.owner === p1 ? p2 : p1;
+          const hitEnemy =
+            tr.armTimer <= 0 && target.respawnTimer <= 0 && target.invulnTimer <= 0 &&
+            Math.hypot(tr.x - target.x, tr.y - target.y) < tr.r + 24;
+
+          if (hitEnemy || (tr.kind === "bomb" && tr.life <= 0)) {
+            SFX.explode();
+            screenShake = 11;
+            spawnParticles(tr.x, tr.y, "#facc15", 24, 320, 5);
+            spawnParticles(tr.x, tr.y, tr.color, 16, 260, 4);
+            const blastRadius = tr.kind === "bomb" ? 86 : 60;
+            if (target.respawnTimer <= 0 && Math.hypot(tr.x - target.x, tr.y - target.y) < blastRadius) {
+              applyHit(tr.owner, target, tr.def, { hitTargets: new Set() }, target.x >= tr.x ? 1 : -1);
+            }
+            traps.splice(i, 1);
+            continue;
+          }
+
+          if (tr.life <= 0 || tr.y > H + 100) traps.splice(i, 1);
+        }
+
         for (let i = koBeams.length - 1; i >= 0; i--) {
           koBeams[i].life -= rawDt;
           if (koBeams[i].life <= 0) koBeams.splice(i, 1);
         }
-
-        // パーティクル更新
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
-          pt.x += pt.vx * dt;
-          pt.y += pt.vy * dt;
-          pt.vx *= 0.94;
-          pt.vy *= 0.94;
-          pt.life -= dt;
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vx *= 0.94; pt.vy *= 0.94; pt.life -= dt;
           if (pt.life <= 0) particles.splice(i, 1);
         }
-
-        // フローティングテキスト更新
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
           const ft = floatingTexts[i];
-          ft.y += ft.vy * dt;
-          ft.life -= dt;
+          ft.y += ft.vy * dt; ft.life -= dt;
           if (ft.life <= 0) floatingTexts.splice(i, 1);
         }
 
@@ -2308,101 +3438,78 @@
           ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
         }
 
-        // 背景
         const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, "#0b1224");
-        grad.addColorStop(1, "#070a12");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        grad.addColorStop(0, "#0b1224"); grad.addColorStop(1, "#070a12");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-        // 致命ヒット時の赤い閃光演出
         if (fatalFlashTimer > 0) {
           ctx.fillStyle = `rgba(220, 38, 38, ${Math.min(0.45, fatalFlashTimer * 1.9)})`;
           ctx.fillRect(0, 0, W, H);
         }
 
-        // 背景グリッド
         ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
         ctx.lineWidth = 1;
-        for (let x = 0; x <= W; x += 50) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, H);
-          ctx.stroke();
-        }
-        for (let y = 0; y <= H; y += 50) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(W, y);
-          ctx.stroke();
-        }
+        for (let x = 0; x <= W; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 0; y <= H; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-        // 場外ライン警告枠
         ctx.strokeStyle = "rgba(251, 113, 133, 0.22)";
-        ctx.setLineDash([6, 6]);
-        ctx.strokeRect(10, 10, W - 20, H - 20);
-        ctx.setLineDash([]);
+        ctx.setLineDash([6, 6]); ctx.strokeRect(10, 10, W - 20, H - 20); ctx.setLineDash([]);
 
-        // 足場描画
         for (const plat of getStagePlatforms()) {
           if (plat.passThrough) {
-            ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
-            ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
-            ctx.fillStyle = "#38bdf8";
-            ctx.fillRect(plat.x, plat.y, plat.w, 3);
+            ctx.fillStyle = "rgba(148, 163, 184, 0.25)"; ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+            ctx.fillStyle = "#38bdf8"; ctx.fillRect(plat.x, plat.y, plat.w, 3);
           } else {
             const stageGrad = ctx.createLinearGradient(0, plat.y, 0, plat.y + plat.h + 45);
-            stageGrad.addColorStop(0, "#1e293b");
-            stageGrad.addColorStop(1, "#0f172a");
+            stageGrad.addColorStop(0, "#1e293b"); stageGrad.addColorStop(1, "#0f172a");
             ctx.fillStyle = stageGrad;
-            ctx.beginPath();
-            ctx.roundRect(plat.x, plat.y, plat.w, plat.h + 18, 6);
-            ctx.fill();
-
-            ctx.fillStyle = "#60a5fa";
-            ctx.fillRect(plat.x, plat.y, plat.w, 4);
-            ctx.fillStyle = "#facc15";
-            ctx.fillRect(plat.x, plat.y, 9, 9);
-            ctx.fillRect(plat.x + plat.w - 9, plat.y, 9, 9);
+            ctx.beginPath(); ctx.roundRect(plat.x, plat.y, plat.w, plat.h + 18, 6); ctx.fill();
+            ctx.fillStyle = "#60a5fa"; ctx.fillRect(plat.x, plat.y, plat.w, 4);
+            ctx.fillStyle = "#facc15"; ctx.fillRect(plat.x, plat.y, 9, 9); ctx.fillRect(plat.x + plat.w - 9, plat.y, 9, 9);
           }
         }
 
-        // 撃墜ビーム描画
-        for (const bm of koBeams) {
-          const alpha = bm.life / bm.maxLife;
-          ctx.save();
-          ctx.translate(bm.x, bm.y);
-          ctx.rotate(bm.angle);
-          const beamGrad = ctx.createLinearGradient(0, 0, 540, 0);
-          beamGrad.addColorStop(0, "#ffffff");
-          beamGrad.addColorStop(0.25, bm.color);
-          beamGrad.addColorStop(1, "rgba(255,255,255,0)");
-          ctx.globalAlpha = alpha * 0.85;
-          ctx.fillStyle = beamGrad;
-          ctx.beginPath();
-          ctx.moveTo(0, -45 * alpha);
-          ctx.lineTo(540, -6);
-          ctx.lineTo(540, 6);
-          ctx.lineTo(0, 45 * alpha);
-          ctx.closePath();
-          ctx.fill();
+        for (const tr of traps) {
+          ctx.save(); ctx.translate(tr.x, tr.y);
+          if (tr.kind === "mine") {
+            const pulse = 0.7 + 0.3 * Math.sin(matchTimer * 10);
+            ctx.fillStyle = "#1e293b"; ctx.strokeStyle = tr.color; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(0, 2, 10, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = `rgba(250, 204, 21, ${pulse})`;
+            ctx.beginPath(); ctx.arc(0, -2, 3.5, 0, Math.PI * 2); ctx.fill();
+          } else {
+            const blink = tr.life < 0.45 && Math.floor(tr.life * 20) % 2 === 0;
+            ctx.fillStyle = blink ? "#ef4444" : "#0f172a"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(0, 0, tr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
           ctx.restore();
         }
 
-        // 飛び道具描画
+        for (const bm of koBeams) {
+          const alpha = bm.life / bm.maxLife;
+          ctx.save(); ctx.translate(bm.x, bm.y); ctx.rotate(bm.angle);
+          const beamGrad = ctx.createLinearGradient(0, 0, 540, 0);
+          beamGrad.addColorStop(0, "#ffffff"); beamGrad.addColorStop(0.25, bm.color); beamGrad.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.globalAlpha = alpha * 0.85; ctx.fillStyle = beamGrad;
+          ctx.beginPath(); ctx.moveTo(0, -45 * alpha); ctx.lineTo(540, -6); ctx.lineTo(540, 6); ctx.lineTo(0, 45 * alpha); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        }
+
         for (const pr of projectiles) {
-          ctx.save();
-          ctx.shadowColor = pr.color;
-          ctx.shadowBlur = 14;
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(pr.x, pr.y, pr.r * 0.65, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = pr.color;
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.save(); ctx.shadowColor = pr.color; ctx.shadowBlur = 14;
+          if (pr.kind === "laser" || pr.kind === "chargeLaser" || pr.kind === "thunder") {
+            ctx.fillStyle = "#ffffff"; ctx.strokeStyle = pr.color; ctx.lineWidth = pr.kind === "chargeLaser" ? 6 : 3;
+            ctx.beginPath(); ctx.roundRect(pr.x - 16, pr.y - pr.r * 0.45, 32, pr.r * 0.9, 4); ctx.fill(); ctx.stroke();
+          } else if (pr.kind === "gravity") {
+            ctx.fillStyle = "rgba(99, 102, 241, 0.35)"; ctx.strokeStyle = "#c7d2fe"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (pr.kind === "shuriken") {
+            ctx.translate(pr.x, pr.y); ctx.rotate(matchTimer * 25);
+            ctx.fillStyle = "#e2e8f0"; ctx.fillRect(-7, -2, 14, 4); ctx.fillRect(-2, -7, 4, 14);
+          } else {
+            ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r * 0.65, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = pr.color; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.stroke();
+          }
           ctx.restore();
         }
 
@@ -2411,24 +3518,173 @@
 
         for (const pt of particles) {
           ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = pt.color; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 1;
 
         for (const ft of floatingTexts) {
-          ctx.save();
-          ctx.globalAlpha = Math.min(1, ft.life * 1.6);
-          ctx.fillStyle = ft.color;
+          ctx.save(); ctx.globalAlpha = Math.min(1, ft.life * 1.6); ctx.fillStyle = ft.color;
           ctx.font = `800 ${Math.round(15 * ft.scale)}px "Segoe UI", sans-serif`;
-          ctx.textAlign = "center";
-          ctx.fillText(ft.text, ft.x, ft.y);
-          ctx.restore();
+          ctx.textAlign = "center"; ctx.fillText(ft.text, ft.x, ft.y); ctx.restore();
         }
 
         drawHud();
+        ctx.restore();
+      }
+
+      // ===== 技スタイルごとの独自エフェクト描画 =====
+      function drawAttackEffect(f, atk, def) {
+        const fx = def.fxStyle || "arc";
+        const sc = f.char.drawScale || 1.0;
+        // キャラのスケール逆補正してワールド判定サイズと一致させる
+        ctx.save();
+        ctx.scale(1 / sc, 1 / sc);
+        ctx.globalAlpha = 0.88;
+        ctx.shadowColor = def.isMeteor ? "#f97316" : f.color;
+        ctx.shadowBlur = 12;
+
+        const ox = f.facing * def.offsetX;
+        const oy = def.offsetY;
+
+        if (fx === "beam" || fx === "miniBeam") {
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = fx === "beam" ? 7 : 4;
+          ctx.beginPath();
+          ctx.roundRect(ox - def.rangeX / 2, oy - def.rangeY * 0.3, def.rangeX, def.rangeY * 0.6, 6);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "beamDown") {
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.roundRect(ox - 12, oy - def.rangeY / 2, 24, def.rangeY, 5);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "slash") {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(ox - f.facing * def.rangeX * 0.45, oy - def.rangeY * 0.4);
+          ctx.quadraticCurveTo(ox + f.facing * def.rangeX * 0.2, oy, ox + f.facing * def.rangeX * 0.45, oy + def.rangeY * 0.4);
+          ctx.stroke();
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        } else if (fx === "claw") {
+          ctx.strokeStyle = f.accent;
+          ctx.lineWidth = 3.5;
+          for (const d of [-8, 0, 8]) {
+            ctx.beginPath();
+            ctx.moveTo(ox - f.facing * 14, oy + d - 6);
+            ctx.lineTo(ox + f.facing * 20, oy + d + 6);
+            ctx.stroke();
+          }
+        } else if (fx === "whip") {
+          ctx.strokeStyle = f.color;
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.moveTo(0, 8);
+          ctx.quadraticCurveTo(ox * 0.5, -14, ox + f.facing * -def.rangeX * 0.35, oy);
+          ctx.stroke();
+        } else if (fx === "quake") {
+          ctx.fillStyle = "rgba(251, 146, 60, 0.45)";
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(ox, oy + 6, def.rangeX * 0.5, def.rangeY * 0.36, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "icePillar") {
+          ctx.fillStyle = "rgba(103, 232, 249, 0.72)";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(ox - 24, oy + def.rangeY * 0.5);
+          ctx.lineTo(ox, oy - def.rangeY * 0.5);
+          ctx.lineTo(ox + 24, oy + def.rangeY * 0.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "thunderBolt") {
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy - def.rangeY * 0.5);
+          ctx.lineTo(ox - 12, oy - 15);
+          ctx.lineTo(ox + 12, oy + 15);
+          ctx.lineTo(ox, oy + def.rangeY * 0.5);
+          ctx.stroke();
+        } else if (fx === "explosion") {
+          ctx.fillStyle = "rgba(251, 191, 36, 0.65)";
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(ox, oy, def.rangeX * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "flame") {
+          ctx.fillStyle = "rgba(249, 115, 22, 0.65)";
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, def.rangeX * 0.52, def.rangeY * 0.48, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(250, 204, 21, 0.85)";
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, def.rangeX * 0.3, def.rangeY * 0.25, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (fx === "gravity") {
+          ctx.fillStyle = "rgba(99, 102, 241, 0.38)";
+          ctx.strokeStyle = "#c7d2fe";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(ox, oy, def.rangeX * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else if (fx === "star") {
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, def.rangeX * 0.48, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (fx === "drill") {
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.moveTo(ox - 16, oy - 12); ctx.lineTo(ox + 16, oy - 12); ctx.lineTo(ox, oy + 26); ctx.closePath();
+          ctx.fill();
+        } else if (fx === "blizzard") {
+          ctx.fillStyle = "rgba(103, 232, 249, 0.45)";
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, def.rangeX * 0.5, def.rangeY * 0.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (fx === "backKick") {
+          ctx.beginPath();
+          ctx.arc(ox, oy, def.rangeX * 0.42, f.facing > 0 ? Math.PI - 0.85 : -0.85, f.facing > 0 ? Math.PI + 0.85 : 0.85);
+          ctx.lineWidth = 9; ctx.strokeStyle = "#fde047"; ctx.stroke();
+        } else if (fx === "meteor") {
+          ctx.beginPath();
+          ctx.arc(f.facing * 14, 18, 30, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.lineWidth = 10; ctx.strokeStyle = "#fb923c"; ctx.stroke();
+        } else if (fx === "upper") {
+          ctx.beginPath();
+          ctx.arc(f.facing * 14, -18, 30, Math.PI * 1.1, Math.PI * 1.9);
+          ctx.lineWidth = 8; ctx.strokeStyle = "#facc15"; ctx.stroke();
+        } else if (fx === "grab") {
+          ctx.strokeStyle = "#facc15"; ctx.lineWidth = 4;
+          ctx.strokeRect(ox - 18, -18, 36, 36);
+        } else if (fx === "smash") {
+          ctx.fillStyle = f.accent;
+          ctx.beginPath();
+          ctx.ellipse(ox, oy, def.rangeX * 0.52, def.rangeY * 0.46, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(ox, oy, def.rangeX * 0.45, -0.9, 0.9);
+          ctx.lineWidth = atk.type === "weak3" ? 9 : 6;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+        }
+
         ctx.restore();
       }
 
@@ -2440,15 +3696,15 @@
 
         const x = f.x;
         const y = f.y;
+        const scale = f.char.drawScale || 1.0;
 
-        // 足元の影
         for (const plat of getStagePlatforms()) {
           if (x > plat.x && x < plat.x + plat.w && y <= plat.y) {
             const dist = plat.y - (y + f.h / 2);
             if (dist >= 0 && dist < 220) {
               ctx.fillStyle = `rgba(0,0,0,${0.36 * (1 - dist / 220)})`;
               ctx.beginPath();
-              ctx.ellipse(x, plat.y + 1, 18 * (1 - dist / 350), 4, 0, 0, Math.PI * 2);
+              ctx.ellipse(x, plat.y + 1, 18 * scale * (1 - dist / 350), 4, 0, 0, Math.PI * 2);
               ctx.fill();
               break;
             }
@@ -2458,154 +3714,76 @@
         ctx.save();
         ctx.translate(x, y);
         if (f.hitstunTimer > 0) ctx.rotate(f.tumbleAngle);
+        ctx.scale(scale, scale);
 
-        // CPUオーラ
+        if (f.chillTimer > 0) {
+          ctx.strokeStyle = "rgba(103, 232, 249, 0.7)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke();
+        }
+
         if (f.isCpu && getCpuLevel() >= 3) {
           ctx.strokeStyle = "rgba(251, 113, 133, 0.35)";
           ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(0, 0, 31 + Math.sin(matchTimer * 6) * 3, 0, Math.PI * 2);
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, 32 + Math.sin(matchTimer * 6) * 3, 0, Math.PI * 2); ctx.stroke();
         }
 
-        const bodyColor = f.flashTimer > 0 ? "#ffffff" : f.shieldBrokenTimer > 0 ? "#94a3b8" : f.color;
-        ctx.fillStyle = bodyColor;
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 2;
+        if (f.superArmor) {
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 0, 30, 0, Math.PI * 2); ctx.stroke();
+        }
 
-        // 頭
-        ctx.beginPath();
-        ctx.arc(0, -16, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        // バイザー
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(f.facing > 0 ? 1 : -10, -20, 9, 5);
-        ctx.fillStyle = f.isCpu ? "#facc15" : "#e0f2fe";
-        ctx.fillRect(f.facing > 0 ? 5 : -8, -19, 3, 3);
-
-        // 胴体
-        ctx.fillStyle = bodyColor;
-        ctx.beginPath();
-        ctx.roundRect(-11, -4, 22, 22, 5);
-        ctx.fill();
-        ctx.stroke();
-
-        // 腕（モーション反映）
-        let armX = f.facing * 12;
-        let armY = 2;
+        let armX = f.facing * 13, armY = 2, isBairAct = false, tailWhip = false;
         if (f.attack) {
-          const atk = f.attack;
-          const def = MOVE_DEFS[atk.type];
+          const atk = f.attack, def = atk.def;
           const isAct = atk.timer >= def.startup && atk.timer <= def.startup + def.active;
-          if (atk.type === "meteor") {
-            armX = f.facing * 10;
-            armY = isAct ? 22 : -14;
-          } else if (atk.type === "antiAir") {
-            armX = f.facing * 12;
-            armY = -20;
-          } else if (isAct) {
-            armX = f.facing * 24;
-            armY = 0;
-          } else if (atk.timer < def.startup) {
-            armX = -f.facing * 10;
-            armY = 0;
-          }
+          if (atk.type === "meteor") { armX = f.facing * 10; armY = isAct ? 22 : -14; }
+          else if (atk.type === "antiAir") { armX = f.facing * 12; armY = -20; }
+          else if (atk.type === "bair") { isBairAct = isAct; tailWhip = isAct && f.char.id === "trapper"; armX = -f.facing * 16; armY = 4; }
+          else if (isAct) { armX = f.facing * 24; armY = 0; }
+          else if (atk.timer < def.startup) { armX = -f.facing * 10; armY = 0; }
         }
-        ctx.fillStyle = f.accent;
-        ctx.beginPath();
-        ctx.arc(armX, armY, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
 
-        // 足
         const legSwing = f.grounded && Math.abs(f.vx) > 20 ? Math.sin(matchTimer * 18) * 6 : 0;
-        ctx.fillStyle = f.accent;
-        ctx.fillRect(-9 + legSwing, 18, 7, 9);
-        ctx.fillRect(2 - legSwing, 18, 7, 9);
+        drawCharacterSprite(ctx, f.char.id, {
+          facing: f.facing, flash: f.flashTimer > 0, broken: f.shieldBrokenTimer > 0,
+          useAlt: f.useAlt, time: matchTimer, legSwing, armX, armY, isBair: isBairAct, tailWhip
+        });
 
-        // 攻撃エフェクト
         if (f.attack) {
-          const atk = f.attack;
-          const def = MOVE_DEFS[atk.type];
+          const atk = f.attack, def = atk.def;
           const isActive = atk.timer >= def.startup && atk.timer <= def.startup + def.active;
           const isStartup = atk.timer < def.startup;
 
           if (isStartup && (atk.type === "strong" || atk.type === "meteor")) {
             ctx.strokeStyle = atk.type === "meteor" ? "#f97316" : "#facc15";
             ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(f.facing * -6, 0, 16 * (1 - atk.timer / def.startup), 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.beginPath(); ctx.arc(f.facing * -6, 0, 16 * (1 - atk.timer / def.startup), 0, Math.PI * 2); ctx.stroke();
           }
 
-          if (isActive && atk.type !== "projectile") {
-            ctx.save();
-            ctx.globalAlpha = 0.88;
-            ctx.fillStyle = def.isGrab ? "#facc15" : def.isMeteor ? "#f97316" : f.accent;
-            ctx.shadowColor = def.isMeteor ? "#f97316" : f.color;
-            ctx.shadowBlur = 12;
-
-            if (atk.type === "weak1" || atk.type === "weak2" || atk.type === "weak3" || atk.type === "ledgeAttack") {
-              ctx.beginPath();
-              ctx.arc(f.facing * def.offsetX, def.offsetY, def.rangeX * 0.45, -0.9, 0.9);
-              ctx.lineWidth = atk.type === "weak3" ? 9 : 6;
-              ctx.strokeStyle = "#ffffff";
-              ctx.stroke();
-            } else if (atk.type === "strong") {
-              ctx.beginPath();
-              ctx.ellipse(f.facing * def.offsetX, def.offsetY, def.rangeX * 0.56, def.rangeY * 0.46, 0, 0, Math.PI * 2);
-              ctx.fill();
-            } else if (atk.type === "meteor") {
-              ctx.beginPath();
-              ctx.arc(f.facing * 14, 18, 30, 0.15 * Math.PI, 0.85 * Math.PI);
-              ctx.lineWidth = 10;
-              ctx.strokeStyle = "#fb923c";
-              ctx.stroke();
-            } else if (atk.type === "antiAir") {
-              ctx.beginPath();
-              ctx.arc(f.facing * 14, -18, 30, Math.PI * 1.1, Math.PI * 1.9);
-              ctx.lineWidth = 8;
-              ctx.strokeStyle = "#facc15";
-              ctx.stroke();
-            } else if (atk.type === "rush") {
-              ctx.beginPath();
-              ctx.moveTo(f.facing * 38, 0);
-              ctx.lineTo(f.facing * -26, -18);
-              ctx.lineTo(f.facing * -26, 18);
-              ctx.closePath();
-              ctx.fill();
-            } else if (atk.type === "grab") {
-              ctx.strokeStyle = "#facc15";
-              ctx.lineWidth = 4;
-              ctx.strokeRect(f.facing * def.offsetX - 18, -18, 36, 36);
-            }
-            ctx.restore();
+          if (isActive && atk.type !== "projectile" && !def.isBackShot) {
+            drawAttackEffect(f, atk, def);
           }
         }
 
-        // ガードシールド
         if (f.shielding) {
-          const radius = 14 + (f.shieldHp / 100) * 22;
+          const radius = 15 + (f.shieldHp / 100) * 23;
           ctx.fillStyle = f.isCpu ? "rgba(251, 113, 133, 0.25)" : "rgba(56, 189, 248, 0.25)";
-          ctx.strokeStyle = f.color;
+          ctx.strokeStyle = f.isCpu ? "#fb7185" : "#38bdf8";
           ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.arc(0, 0, radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         }
 
         ctx.restore();
         ctx.globalAlpha = 1;
 
-        // ラベル＆崖表示＆思考吹き出し
+        const labelY = y - (f.h * 0.5 + 16);
         ctx.save();
-        ctx.font = "700 11px Segoe UI, sans-serif";
+        ctx.font = "800 11px Segoe UI, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillStyle = f.ledgeState ? "#facc15" : f.color;
-        ctx.fillText(f.ledgeState ? "LEDGE" : (f.isCpu ? `CPU Lv.${getCpuLevel()}` : "1P"), x, y - 38);
+        ctx.fillStyle = f.ledgeState ? "#facc15" : f.isCpu ? "#fb7185" : "#38bdf8";
+        ctx.fillText(f.ledgeState ? "LEDGE" : (f.isCpu ? `CPU(${f.char.name})` : `1P(${f.char.name})`), x, labelY);
 
         if (f.isCpu && f.bubbleTimer > 0 && f.bubbleText) {
           ctx.font = "700 12px Segoe UI, sans-serif";
@@ -2613,12 +3791,9 @@
           ctx.fillStyle = "rgba(15, 23, 42, 0.92)";
           ctx.strokeStyle = "#fb7185";
           ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(x - tw / 2, y - 72, tw, 22, 6);
-          ctx.fill();
-          ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(x - tw / 2, labelY - 34, tw, 22, 6); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#ffe4e6";
-          ctx.fillText(f.bubbleText, x, y - 57);
+          ctx.fillText(f.bubbleText, x, labelY - 19);
         }
         ctx.restore();
       }
@@ -2632,46 +3807,37 @@
 
       function drawHud() {
         drawFighterHud(p1, 24, 18);
-        drawFighterHud(p2, W - 264, 18);
+        drawFighterHud(p2, W - 274, 18);
       }
 
       function drawFighterHud(f, x, y) {
+        const hudColor = f.isCpu ? "#fb7185" : "#38bdf8";
         ctx.save();
-        ctx.fillStyle = "rgba(11, 17, 32, 0.80)";
-        ctx.strokeStyle = f.color;
+        ctx.fillStyle = "rgba(11, 17, 32, 0.82)";
+        ctx.strokeStyle = hudColor;
         ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.roundRect(x, y, 240, 62, 10);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(x, y, 250, 62, 10); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = f.color;
-        ctx.font = "700 13px Segoe UI, sans-serif";
+        ctx.fillStyle = hudColor;
+        ctx.font = "700 12px Segoe UI, sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(f.isCpu ? `2P: CPU Lv.${getCpuLevel()}` : "1P: PLAYER", x + 14, y + 22);
+        ctx.fillText(f.isCpu ? `2P CPU Lv.${getCpuLevel()} [${f.char.name}]` : `1P [${f.char.name}]`, x + 12, y + 22);
 
         for (let i = 0; i < settings.stocks; i++) {
           ctx.beginPath();
-          ctx.arc(x + 18 + i * 18, y + 43, 6, 0, Math.PI * 2);
-          if (i < f.stocks) {
-            ctx.fillStyle = f.color;
-            ctx.fill();
-          } else {
-            ctx.strokeStyle = "#475569";
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-          }
+          ctx.arc(x + 18 + i * 16, y + 43, 5.5, 0, Math.PI * 2);
+          if (i < f.stocks) { ctx.fillStyle = hudColor; ctx.fill(); }
+          else { ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.5; ctx.stroke(); }
         }
 
         const shake = f.flashTimer > 0 ? (Math.random() - 0.5) * 6 : 0;
         ctx.fillStyle = getDamageColor(f.damage);
-        ctx.font = "900 32px Segoe UI, sans-serif";
+        ctx.font = "900 31px Segoe UI, sans-serif";
         ctx.textAlign = "right";
-        ctx.fillText(`${Math.floor(f.damage)}%`, x + 226 + shake, y + 48 + shake);
+        ctx.fillText(`${Math.floor(f.damage)}%`, x + 236 + shake, y + 48 + shake);
         ctx.restore();
       }
 
-      // ===== ループ =====
       let lastTime = performance.now();
       function loop(now) {
         const dt = Math.min(0.035, (now - lastTime) / 1000);
